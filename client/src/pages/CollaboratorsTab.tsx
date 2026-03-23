@@ -88,6 +88,28 @@ export default function CollaboratorsTab() {
 
       {/* General Overview - Collaborators Summary */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Utilization Ranking Chart */}
+        <Card className="bg-white border-slate-200 shadow-sm">
+          <CardHeader>
+            <CardTitle className="text-lg font-semibold text-slate-900">Ranking de Utilizacao</CardTitle>
+            <p className="text-sm text-slate-600 mt-1">Percentual de aproveitamento da carteira</p>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={utilizationRanking.map(item => ({
+                name: item.name.split(' ')[0],
+                percentage: parseFloat(item.percentage as string),
+              }))} layout="vertical">
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis type="number" domain={[0, 100]} />
+                <YAxis dataKey="name" type="category" width={100} tick={{ fontSize: 12 }} />
+                <Tooltip formatter={(value) => `${value}%`} />
+                <Bar dataKey="percentage" fill="#8b5cf6" radius={[0, 8, 8, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
         {/* Productivity Ranking */}
         <Card className="bg-white border-slate-200 shadow-sm">
           <CardHeader>
