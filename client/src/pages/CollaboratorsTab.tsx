@@ -167,7 +167,7 @@ export default function CollaboratorsTab() {
                 <tr>
                   <th className="px-4 py-3 text-left font-semibold text-slate-700">Colaborador</th>
                   <th className="px-4 py-3 text-center font-semibold text-slate-700">Empresas Atendidas</th>
-                  <th className="px-4 py-3 text-center font-semibold text-slate-700">Conciliações</th>
+                  <th className="px-4 py-3 text-center font-semibold text-slate-700">Empresas Não Atendidas</th>
                   <th className="px-4 py-3 text-right font-semibold text-slate-700">Taxa de Utilização</th>
                 </tr>
               </thead>
@@ -176,7 +176,7 @@ export default function CollaboratorsTab() {
                   <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50'}>
                     <td className="px-4 py-3 font-medium text-slate-900">{item.name}</td>
                     <td className="px-4 py-3 text-center text-slate-900">{item.attended}</td>
-                    <td className="px-4 py-3 text-center text-slate-900 font-medium">{item.utilized}</td>
+                    <td className="px-4 py-3 text-center text-slate-900 font-medium">{metrics.usedCompanies - item.attended}</td>
                     <td className="px-4 py-3 text-right">
                       <div className="flex items-center justify-end gap-2">
                         <div className="w-20 bg-slate-200 rounded-full h-2">
