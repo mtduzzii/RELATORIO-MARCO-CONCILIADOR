@@ -7,9 +7,11 @@ import {
 } from "recharts";
 import { collaboratorsData, calculateMetrics } from "@/lib/mockData";
 import temporalDataJson from "@/lib/temporalData.json";
-import { Users, Clock, TrendingUp, ChevronDown, Calendar, Building2 } from "lucide-react";
+import { Users, Clock, TrendingUp, ChevronDown, Calendar, Building2, Eye } from "lucide-react";
+import { useLocation } from "wouter";
 
 export default function CollaboratorsTab() {
+  const [, setLocation] = useLocation();
   const metrics = calculateMetrics();
   const [selectedCollaborator, setSelectedCollaborator] = useState<string | null>(null);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
@@ -157,8 +159,19 @@ export default function CollaboratorsTab() {
       {/* Utilization Ranking Table - General */}
       <Card className="bg-white border-slate-200 shadow-sm">
         <CardHeader>
-          <CardTitle className="text-lg font-semibold text-slate-900">Ranking de Utilização</CardTitle>
-          <p className="text-sm text-slate-600 mt-2">Comparativo entre empresas atendidas vs empresas utilizadas com percentual de aproveitamento</p>
+          <div className="flex items-center justify-between">
+            <div>
+              <CardTitle className="text-lg font-semibold text-slate-900">Ranking de Utilização</CardTitle>
+              <p className="text-sm text-slate-600 mt-2">Comparativo entre empresas atendidas vs empresas utilizadas com percentual de aproveitamento</p>
+            </div>
+            <button
+              onClick={() => setLocation("/collaborators")}
+              className="flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition-colors shadow-md"
+            >
+              <Eye className="w-5 h-5" />
+              Ver Detalhado
+            </button>
+          </div>
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
