@@ -277,18 +277,6 @@ export default function CollaboratorDetail() {
                   </div>
                 </div>
 
-                {/* Companies Attended */}
-                <div>
-                  <h3 className="text-sm font-semibold text-slate-900 mb-3 uppercase">Empresas Atendidas</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                    {currentCollab.companies.map((company, i) => (
-                      <div key={i} className="bg-slate-50 border border-slate-200 rounded p-2">
-                        <p className="text-sm text-slate-900">{company}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
                 {/* Companies Used vs Not Used */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {/* Used Companies */}
