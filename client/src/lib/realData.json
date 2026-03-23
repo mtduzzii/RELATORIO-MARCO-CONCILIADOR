@@ -1,0 +1,1006 @@
+{
+  "companies": [
+    {
+      "id": "VIEWMED INDUSTRIA E COMERCIO DE PRODUTOS MEDICOS LTDA",
+      "name": "VIEWMED INDUSTRIA E COMERCIO DE PRODUTOS MEDICOS LTDA",
+      "reconciliations": 39,
+      "lastUsed": "2026-03-09",
+      "status": "used",
+      "banks": 4,
+      "responsible": "LUAN"
+    },
+    {
+      "id": "PATAGONIA CAPITAL GESTORA DE RECURSOS LTDA",
+      "name": "PATAGONIA CAPITAL GESTORA DE RECURSOS LTDA",
+      "reconciliations": 10,
+      "lastUsed": "2026-03-17",
+      "status": "used",
+      "banks": 1,
+      "responsible": "MAYARA"
+    },
+    {
+      "id": "HOSPEQ COMÉRCIO E MANUTENÇÃO DE EQUIPAMENTOS",
+      "name": "HOSPEQ COMÉRCIO E MANUTENÇÃO DE EQUIPAMENTOS",
+      "reconciliations": 1,
+      "lastUsed": "2026-03-04",
+      "status": "used",
+      "banks": 1,
+      "responsible": "BRUNO"
+    },
+    {
+      "id": "A E R AUTO TAPECARIA LTDA",
+      "name": "A E R AUTO TAPECARIA LTDA",
+      "reconciliations": 2,
+      "lastUsed": "2026-03-12",
+      "status": "used",
+      "banks": 2,
+      "responsible": "LUAN"
+    },
+    {
+      "id": "HOSPEQ ASSISTÊNCIA TÉCNICA",
+      "name": "HOSPEQ ASSISTÊNCIA TÉCNICA",
+      "reconciliations": 2,
+      "lastUsed": "2026-03-05",
+      "status": "used",
+      "banks": 1,
+      "responsible": "BRUNO"
+    },
+    {
+      "id": "GIROTTI COMPONENTES E SISTEMAS DE INJECAO DIESEL LTDA",
+      "name": "GIROTTI COMPONENTES E SISTEMAS DE INJECAO DIESEL LTDA",
+      "reconciliations": 2,
+      "lastUsed": "2026-03-05",
+      "status": "used",
+      "banks": 1,
+      "responsible": "BRUNO"
+    },
+    {
+      "id": "TAUANA COMERCIO E IND LTDA",
+      "name": "TAUANA COMERCIO E IND LTDA",
+      "reconciliations": 18,
+      "lastUsed": "2026-03-13",
+      "status": "used",
+      "banks": 2,
+      "responsible": "JULIANA"
+    },
+    {
+      "id": "GIOVANNA GABELLINI CAIS DE SOUZA",
+      "name": "GIOVANNA GABELLINI CAIS DE SOUZA",
+      "reconciliations": 2,
+      "lastUsed": "2026-03-06",
+      "status": "used",
+      "banks": 1,
+      "responsible": "BRUNO"
+    },
+    {
+      "id": "TECNICA DE FLUIDOS BRASIL S.A",
+      "name": "TECNICA DE FLUIDOS BRASIL S.A",
+      "reconciliations": 1,
+      "lastUsed": "2026-03-06",
+      "status": "used",
+      "banks": 1,
+      "responsible": "CAIO"
+    },
+    {
+      "id": "DANIEL DE AGUIAR CARNEIRO LTDA",
+      "name": "DANIEL DE AGUIAR CARNEIRO LTDA",
+      "reconciliations": 2,
+      "lastUsed": "2026-03-09",
+      "status": "used",
+      "banks": 1,
+      "responsible": "ISABELLA"
+    },
+    {
+      "id": "DELTRONIX EQUIPAMENTOS LTDA",
+      "name": "DELTRONIX EQUIPAMENTOS LTDA",
+      "reconciliations": 3,
+      "lastUsed": "2026-03-09",
+      "status": "used",
+      "banks": 1,
+      "responsible": "GUSTAVO"
+    },
+    {
+      "id": "CICILLINI LTDA",
+      "name": "CICILLINI LTDA",
+      "reconciliations": 6,
+      "lastUsed": "2026-03-16",
+      "status": "used",
+      "banks": 2,
+      "responsible": "ISABELLA"
+    },
+    {
+      "id": "PULSEMOTO RP COMERCIO DE MOTOCICLETAS LTDA",
+      "name": "PULSEMOTO RP COMERCIO DE MOTOCICLETAS LTDA",
+      "reconciliations": 5,
+      "lastUsed": "2026-03-13",
+      "status": "used",
+      "banks": 1,
+      "responsible": "MAYARA"
+    },
+    {
+      "id": "MR ACESSORIOS LTDA",
+      "name": "MR ACESSORIOS LTDA",
+      "reconciliations": 8,
+      "lastUsed": "2026-03-10",
+      "status": "used",
+      "banks": 5,
+      "responsible": "ISABELLA"
+    },
+    {
+      "id": "MRKF IMPORTAÇÃO E COMERCIO LTDA",
+      "name": "MRKF IMPORTAÇÃO E COMERCIO LTDA",
+      "reconciliations": 7,
+      "lastUsed": "2026-03-10",
+      "status": "used",
+      "banks": 5,
+      "responsible": "ISABELLA"
+    },
+    {
+      "id": "NEUBAUER PARTICIPAÇÕES LTDA",
+      "name": "NEUBAUER PARTICIPAÇÕES LTDA",
+      "reconciliations": 1,
+      "lastUsed": "2026-03-11",
+      "status": "used",
+      "banks": 1,
+      "responsible": "ISABELLA"
+    },
+    {
+      "id": "HOUS ARQUITETURA + ATELIE LTDA",
+      "name": "HOUS ARQUITETURA + ATELIE LTDA",
+      "reconciliations": 2,
+      "lastUsed": "2026-03-11",
+      "status": "used",
+      "banks": 1,
+      "responsible": "ISABELLA"
+    },
+    {
+      "id": "L M ALIMENTOS SAUDAVEIS LTDA",
+      "name": "L M ALIMENTOS SAUDAVEIS LTDA",
+      "reconciliations": 15,
+      "lastUsed": "2026-03-18",
+      "status": "used",
+      "banks": 3,
+      "responsible": "FERNANDA DUZZI"
+    },
+    {
+      "id": "BRASMEDICAL INDUSTRIA E COMERCIO DE PRODUTOS PARA SAUDE LTDA",
+      "name": "BRASMEDICAL INDUSTRIA E COMERCIO DE PRODUTOS PARA SAUDE LTDA",
+      "reconciliations": 4,
+      "lastUsed": "2026-03-16",
+      "status": "used",
+      "banks": 1,
+      "responsible": "MAYARA"
+    },
+    {
+      "id": "METALSERT FUNDICAO LTDA",
+      "name": "METALSERT FUNDICAO LTDA",
+      "reconciliations": 4,
+      "lastUsed": "2026-03-13",
+      "status": "used",
+      "banks": 1,
+      "responsible": "FERNANDA DUZZI"
+    },
+    {
+      "id": "TAVARES & WIGHTMAN - SERVICOS DE PROPAGANDA LTDA",
+      "name": "TAVARES & WIGHTMAN - SERVICOS DE PROPAGANDA LTDA",
+      "reconciliations": 1,
+      "lastUsed": "2026-03-11",
+      "status": "used",
+      "banks": 1,
+      "responsible": "ISABELLA"
+    },
+    {
+      "id": "CRISTO REI ADMINISTRADORA DE IMOVEIS  LTDA",
+      "name": "CRISTO REI ADMINISTRADORA DE IMOVEIS  LTDA",
+      "reconciliations": 1,
+      "lastUsed": "2026-03-12",
+      "status": "used",
+      "banks": 1,
+      "responsible": "ISABELLA"
+    },
+    {
+      "id": "VANESSA DE CARVALHO CICILLINI LTDA",
+      "name": "VANESSA DE CARVALHO CICILLINI LTDA",
+      "reconciliations": 7,
+      "lastUsed": "2026-03-13",
+      "status": "used",
+      "banks": 2,
+      "responsible": "ISABELLA"
+    },
+    {
+      "id": "EVOLUTION RACING INDUSTRIA E COMERCIO LTDA",
+      "name": "EVOLUTION RACING INDUSTRIA E COMERCIO LTDA",
+      "reconciliations": 3,
+      "lastUsed": "2026-03-13",
+      "status": "used",
+      "banks": 3,
+      "responsible": "ISABELLA"
+    },
+    {
+      "id": "AD INSTRUMENTOS CIRÚRGICOS IMPORTAÇÃO E EXPORTAÇÃO LTDA",
+      "name": "AD INSTRUMENTOS CIRÚRGICOS IMPORTAÇÃO E EXPORTAÇÃO LTDA",
+      "reconciliations": 12,
+      "lastUsed": "2026-03-16",
+      "status": "used",
+      "banks": 5,
+      "responsible": "BRUNO"
+    },
+    {
+      "id": "TRINDADE E PERDIZ ADMINISTRADORA DE BENS PROPRIOS LTDA",
+      "name": "TRINDADE E PERDIZ ADMINISTRADORA DE BENS PROPRIOS LTDA",
+      "reconciliations": 5,
+      "lastUsed": "2026-03-16",
+      "status": "used",
+      "banks": 1,
+      "responsible": "FERNANDA DUZZI"
+    },
+    {
+      "id": "JURITI TREK ADMINISTRADORA DE BENS PROPRIOS LTDA",
+      "name": "JURITI TREK ADMINISTRADORA DE BENS PROPRIOS LTDA",
+      "reconciliations": 6,
+      "lastUsed": "2026-03-16",
+      "status": "used",
+      "banks": 1,
+      "responsible": "FERNANDA DUZZI"
+    },
+    {
+      "id": "BRISKER DISTRIBUIDORA MG LTDA",
+      "name": "BRISKER DISTRIBUIDORA MG LTDA",
+      "reconciliations": 5,
+      "lastUsed": "2026-03-16",
+      "status": "used",
+      "banks": 3,
+      "responsible": "BRUNO"
+    },
+    {
+      "id": "ARAUCAN INDUSTRIA E COMERCIO DE PLASTICOS LTDA",
+      "name": "ARAUCAN INDUSTRIA E COMERCIO DE PLASTICOS LTDA",
+      "reconciliations": 18,
+      "lastUsed": "2026-03-16",
+      "status": "used",
+      "banks": 1,
+      "responsible": "MAYARA"
+    },
+    {
+      "id": "EQUIP MEDICAL PRODUTOS PARA SAÚDE LTDA",
+      "name": "EQUIP MEDICAL PRODUTOS PARA SAÚDE LTDA",
+      "reconciliations": 5,
+      "lastUsed": "2026-03-16",
+      "status": "used",
+      "banks": 1,
+      "responsible": "GUSTAVO"
+    },
+    {
+      "id": "IMPERIO PECAS AUTOMOTIVAS RP EIRELI",
+      "name": "IMPERIO PECAS AUTOMOTIVAS RP EIRELI",
+      "reconciliations": 9,
+      "lastUsed": "2026-03-17",
+      "status": "used",
+      "banks": 1,
+      "responsible": "JULIANA"
+    },
+    {
+      "id": "M1 - CM PARTICIPACOES E ADMINISTRACAO",
+      "name": "M1 - CM PARTICIPACOES E ADMINISTRACAO",
+      "reconciliations": 1,
+      "lastUsed": "2026-03-16",
+      "status": "used",
+      "banks": 1,
+      "responsible": "ISABELLA"
+    },
+    {
+      "id": "M2 RP PRESTACAO DE SERVICOS LTDA",
+      "name": "M2 RP PRESTACAO DE SERVICOS LTDA",
+      "reconciliations": 1,
+      "lastUsed": "2026-03-16",
+      "status": "used",
+      "banks": 1,
+      "responsible": "ISABELLA"
+    },
+    {
+      "id": "BRISKER GROUP LTDA",
+      "name": "BRISKER GROUP LTDA",
+      "reconciliations": 6,
+      "lastUsed": "2026-03-18",
+      "status": "used",
+      "banks": 4,
+      "responsible": "BRUNO"
+    },
+    {
+      "id": "M4 - CM PARTICIPACOES E ADMINISTRACAO LTDA",
+      "name": "M4 - CM PARTICIPACOES E ADMINISTRACAO LTDA",
+      "reconciliations": 2,
+      "lastUsed": "2026-03-16",
+      "status": "used",
+      "banks": 2,
+      "responsible": "ISABELLA"
+    },
+    {
+      "id": "VOX CONTACT CENTER CORRETORA DE SEGUROS LTDA",
+      "name": "VOX CONTACT CENTER CORRETORA DE SEGUROS LTDA",
+      "reconciliations": 1,
+      "lastUsed": "2026-03-17",
+      "status": "used",
+      "banks": 1,
+      "responsible": "ISABELLA"
+    },
+    {
+      "id": "JUMAS EQUIPAMENTOS MEDICOS LTDA",
+      "name": "JUMAS EQUIPAMENTOS MEDICOS LTDA",
+      "reconciliations": 2,
+      "lastUsed": "2026-03-17",
+      "status": "used",
+      "banks": 1,
+      "responsible": "ALEXANDRE"
+    },
+    {
+      "id": "G P FERRARI DOS SANTOS LTDA ",
+      "name": "G P FERRARI DOS SANTOS LTDA ",
+      "reconciliations": 3,
+      "lastUsed": "2026-03-18",
+      "status": "used",
+      "banks": 3,
+      "responsible": "BRUNO"
+    },
+    {
+      "id": "BRAZILIAN MEDICAL SOLUTIONS LTDA",
+      "name": "BRAZILIAN MEDICAL SOLUTIONS LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "CG PACK INDUSTRIA E COMERCIO DE EMBALAGENS LTDA.",
+      "name": "CG PACK INDUSTRIA E COMERCIO DE EMBALAGENS LTDA.",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "CHOPP FAST DISTRIBUIDORA DE BEBIDAS LTDA",
+      "name": "CHOPP FAST DISTRIBUIDORA DE BEBIDAS LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "CHOPP FAST EMBU DAS ARTES COMERCIO DE BEBIDAS",
+      "name": "CHOPP FAST EMBU DAS ARTES COMERCIO DE BEBIDAS",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "CHOPP FAST ITU DISTRIBUIDORA DE BEBIDAS LTDA",
+      "name": "CHOPP FAST ITU DISTRIBUIDORA DE BEBIDAS LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "CHOPP TEC COMERCIO E SERVICOS DE REFRIGERACAO LTDA",
+      "name": "CHOPP TEC COMERCIO E SERVICOS DE REFRIGERACAO LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "CLUBE DE TIRO EDLEO",
+      "name": "CLUBE DE TIRO EDLEO",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "DIVINA COMÉRCIO DE TAPEÇARIA E DECORAÇÃO LTDA",
+      "name": "DIVINA COMÉRCIO DE TAPEÇARIA E DECORAÇÃO LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "EYEHOME COMERCIO DE PRODUTOS MEDICOS LTDA",
+      "name": "EYEHOME COMERCIO DE PRODUTOS MEDICOS LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "EYESERVICES COMERCIO E MANUTENÇAO DE PRODUTOS OFTALMOLOGICOS LTDA",
+      "name": "EYESERVICES COMERCIO E MANUTENÇAO DE PRODUTOS OFTALMOLOGICOS LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "FAST CHOPP COMERCIO DE BEBIDAS LTDA",
+      "name": "FAST CHOPP COMERCIO DE BEBIDAS LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "FRANCIELE PERES TEYO CICILLINI LTDA",
+      "name": "FRANCIELE PERES TEYO CICILLINI LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "FRIDAY MARKETING IMOBILIÁRIO LTDA",
+      "name": "FRIDAY MARKETING IMOBILIÁRIO LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "G.L. PESCA NAUTICA E CAMPING LTDA",
+      "name": "G.L. PESCA NAUTICA E CAMPING LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "HOPS - OPERACOES E SERVICOS PARA EVENTOS LTDA",
+      "name": "HOPS - OPERACOES E SERVICOS PARA EVENTOS LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "INBRAS - INDUSTRIA E COMERCIO DE EQUIPAMENTOS PARA SAUDE LTDA",
+      "name": "INBRAS - INDUSTRIA E COMERCIO DE EQUIPAMENTOS PARA SAUDE LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "L. B. TAPECARIA E DECORACAO LTDA",
+      "name": "L. B. TAPECARIA E DECORACAO LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "MBA MARKETING PROMOCIONAL SERVICOS E COMERCIO LTDA.",
+      "name": "MBA MARKETING PROMOCIONAL SERVICOS E COMERCIO LTDA.",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "MECFLU - INDUSTRIA, COMERCIO E PRESTACAO DE SERVICOS DE VEDACOES INDUSTRIAIS LTDA",
+      "name": "MECFLU - INDUSTRIA, COMERCIO E PRESTACAO DE SERVICOS DE VEDACOES INDUSTRIAIS LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "OLIVEIRA & BIANCHI COMERCIAL LTDA",
+      "name": "OLIVEIRA & BIANCHI COMERCIAL LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "P S M EQUIPAMENTOS MEDICOS LTDA",
+      "name": "P S M EQUIPAMENTOS MEDICOS LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "PATAGONIA CORRETORA DE SEGUROS LTDA",
+      "name": "PATAGONIA CORRETORA DE SEGUROS LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "RIBEIRÃO - ARTIGOS PARA TAPEÇARIA E DECORAÇÃO LTDA",
+      "name": "RIBEIRÃO - ARTIGOS PARA TAPEÇARIA E DECORAÇÃO LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "SEQUOIA INVESTIMENTOS LTDA",
+      "name": "SEQUOIA INVESTIMENTOS LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "TO EAST MARKETING DE BEBIDAS E EVENTOS LTDA",
+      "name": "TO EAST MARKETING DE BEBIDAS E EVENTOS LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "A L N REPRESENTACOES COMERCIAIS LTDA ME",
+      "name": "A L N REPRESENTACOES COMERCIAIS LTDA ME",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "CRISLAYNE RIBEIRO SILVA 03608472509",
+      "name": "CRISLAYNE RIBEIRO SILVA 03608472509",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "I.R. CAMPOS SERVICOS MEDICOS LTDA",
+      "name": "I.R. CAMPOS SERVICOS MEDICOS LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "JCV NAZARIO LTDA",
+      "name": "JCV NAZARIO LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "M3 - RM PARTICIPACOES E ADMINISTRACAO LTDA",
+      "name": "M3 - RM PARTICIPACOES E ADMINISTRACAO LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "MC EMBALAGENS LTDA",
+      "name": "MC EMBALAGENS LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "MUSSALAM REPRESENTACOES LTDA",
+      "name": "MUSSALAM REPRESENTACOES LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "NATALIA DA SILVA NEUBAUER 42253520802",
+      "name": "NATALIA DA SILVA NEUBAUER 42253520802",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "RAFAELA DA SILVA NEUBAUER 42253521884",
+      "name": "RAFAELA DA SILVA NEUBAUER 42253521884",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "STG01 SERVICOS ADMINISTRATIVOS LTDA",
+      "name": "STG01 SERVICOS ADMINISTRATIVOS LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "YMMA TECNOLOGIA LTDA",
+      "name": "YMMA TECNOLOGIA LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "PULSEMOTO CGK COMERCIO DE MOTOCICLETAS LTDA",
+      "name": "PULSEMOTO CGK COMERCIO DE MOTOCICLETAS LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "PULSEMOTO KCR COMERCIO DE MOTOCICLETAS LTDA",
+      "name": "PULSEMOTO KCR COMERCIO DE MOTOCICLETAS LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "B.G.P. FABRICACAO DE EMBALAGENS DE MATERIAL PLASTICO LTDA",
+      "name": "B.G.P. FABRICACAO DE EMBALAGENS DE MATERIAL PLASTICO LTDA",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "AD INSTRUMENTOS MÉDICOS IMPORTAÇÃO E EXPORTAÇÃO LTDA.",
+      "name": "AD INSTRUMENTOS MÉDICOS IMPORTAÇÃO E EXPORTAÇÃO LTDA.",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    },
+    {
+      "id": "G P FERR",
+      "name": "G P FERR",
+      "reconciliations": 0,
+      "lastUsed": "Nunca",
+      "status": "unused",
+      "banks": 0,
+      "responsible": "Pendente"
+    }
+  ],
+  "collaborators": [
+    {
+      "id": "LUAN",
+      "name": "LUAN",
+      "totalReconciliations": 13,
+      "companiesAttended": 6,
+      "usageHours": 30,
+      "banks": [
+        "sicoob",
+        "santander",
+        "itau",
+        "brasil"
+      ],
+      "companies": [
+        "VIEWMED INDUSTRIA E COMERCIO DE PRODUTOS MEDICOS LTDA",
+        "A E R AUTO TAPECARIA LTDA",
+        "METALSERT FUNDICAO LTDA",
+        "TRINDADE E PERDIZ ADMINISTRADORA DE BENS PROPRIOS LTDA",
+        "L M ALIMENTOS SAUDAVEIS LTDA",
+        "JURITI TREK ADMINISTRADORA DE BENS PROPRIOS LTDA"
+      ]
+    },
+    {
+      "id": "ALEXANDRE",
+      "name": "ALEXANDRE",
+      "totalReconciliations": 63,
+      "companiesAttended": 3,
+      "usageHours": 33,
+      "banks": [
+        "sicoob",
+        "santander",
+        "brasil",
+        "caixa",
+        "itau_empresa"
+      ],
+      "companies": [
+        "VIEWMED INDUSTRIA E COMERCIO DE PRODUTOS MEDICOS LTDA",
+        "",
+        "JUMAS EQUIPAMENTOS MEDICOS LTDA"
+      ]
+    },
+    {
+      "id": "MAYARA",
+      "name": "MAYARA",
+      "totalReconciliations": 33,
+      "companiesAttended": 7,
+      "usageHours": 31,
+      "banks": [],
+      "companies": [
+        "PATAGONIA CAPITAL GESTORA DE RECURSOS LTDA",
+        "",
+        "DELTRONIX EQUIPAMENTOS LTDA",
+        "PULSEMOTO RP COMERCIO DE MOTOCICLETAS LTDA",
+        "BRASMEDICAL INDUSTRIA E COMERCIO DE PRODUTOS PARA SAUDE LTDA",
+        "ARAUCAN INDUSTRIA E COMERCIO DE PLASTICOS LTDA",
+        "EQUIP MEDICAL PRODUTOS PARA SAÚDE LTDA"
+      ]
+    },
+    {
+      "id": "BRUNO",
+      "name": "BRUNO",
+      "totalReconciliations": 57,
+      "companiesAttended": 10,
+      "usageHours": 34,
+      "banks": [
+        "itau",
+        "brasil",
+        "bradesco",
+        "santander",
+        "caixa",
+        "sicoob",
+        "mercadolivre",
+        "itau_consolidado"
+      ],
+      "companies": [
+        "HOSPEQ COMÉRCIO E MANUTENÇÃO DE EQUIPAMENTOS",
+        "HOSPEQ ASSISTÊNCIA TÉCNICA",
+        "GIROTTI COMPONENTES E SISTEMAS DE INJECAO DIESEL LTDA",
+        "GIOVANNA GABELLINI CAIS DE SOUZA",
+        "A E R AUTO TAPECARIA LTDA",
+        "",
+        "AD INSTRUMENTOS CIRÚRGICOS IMPORTAÇÃO E EXPORTAÇÃO LTDA",
+        "BRISKER DISTRIBUIDORA MG LTDA",
+        "BRISKER GROUP LTDA",
+        "G P FERRARI DOS SANTOS LTDA "
+      ]
+    },
+    {
+      "id": "JULIANA",
+      "name": "JULIANA",
+      "totalReconciliations": 30,
+      "companiesAttended": 3,
+      "usageHours": 27,
+      "banks": [],
+      "companies": [
+        "TAUANA COMERCIO E IND LTDA",
+        "",
+        "IMPERIO PECAS AUTOMOTIVAS RP EIRELI"
+      ]
+    },
+    {
+      "id": "CAIO",
+      "name": "CAIO",
+      "totalReconciliations": 1,
+      "companiesAttended": 1,
+      "usageHours": 0,
+      "banks": [],
+      "companies": [
+        "TECNICA DE FLUIDOS BRASIL S.A"
+      ]
+    },
+    {
+      "id": "ISABELLA",
+      "name": "ISABELLA",
+      "totalReconciliations": 43,
+      "companiesAttended": 14,
+      "usageHours": 19,
+      "banks": [
+        "itau",
+        "bradesco",
+        "banco_do_brasil",
+        "santander",
+        "sicoob",
+        "brasil",
+        "itau_consolidado",
+        "mercadolivre",
+        "inter"
+      ],
+      "companies": [
+        "DANIEL DE AGUIAR CARNEIRO LTDA",
+        "CICILLINI LTDA",
+        "MR ACESSORIOS LTDA",
+        "MRKF IMPORTAÇÃO E COMERCIO LTDA",
+        "NEUBAUER PARTICIPAÇÕES LTDA",
+        "HOUS ARQUITETURA + ATELIE LTDA",
+        "TAVARES & WIGHTMAN - SERVICOS DE PROPAGANDA LTDA",
+        "CRISTO REI ADMINISTRADORA DE IMOVEIS  LTDA",
+        "VANESSA DE CARVALHO CICILLINI LTDA",
+        "EVOLUTION RACING INDUSTRIA E COMERCIO LTDA",
+        "M1 - CM PARTICIPACOES E ADMINISTRACAO",
+        "M2 RP PRESTACAO DE SERVICOS LTDA",
+        "M4 - CM PARTICIPACOES E ADMINISTRACAO LTDA",
+        "VOX CONTACT CENTER CORRETORA DE SEGUROS LTDA"
+      ]
+    },
+    {
+      "id": "GUSTAVO",
+      "name": "GUSTAVO",
+      "totalReconciliations": 27,
+      "companiesAttended": 7,
+      "usageHours": 17,
+      "banks": [
+        "banco_do_brasil"
+      ],
+      "companies": [
+        "DELTRONIX EQUIPAMENTOS LTDA",
+        "TAUANA COMERCIO E IND LTDA",
+        "PULSEMOTO RP COMERCIO DE MOTOCICLETAS LTDA",
+        "ARAUCAN INDUSTRIA E COMERCIO DE PLASTICOS LTDA",
+        "EQUIP MEDICAL PRODUTOS PARA SAÚDE LTDA",
+        "PATAGONIA CAPITAL GESTORA DE RECURSOS LTDA",
+        "IMPERIO PECAS AUTOMOTIVAS RP EIRELI"
+      ]
+    },
+    {
+      "id": "FERNANDA DUZZI",
+      "name": "FERNANDA DUZZI",
+      "totalReconciliations": 23,
+      "companiesAttended": 5,
+      "usageHours": 17,
+      "banks": [
+        "itau",
+        "sicoob",
+        "mercadolivre"
+      ],
+      "companies": [
+        "L M ALIMENTOS SAUDAVEIS LTDA",
+        "METALSERT FUNDICAO LTDA",
+        "TRINDADE E PERDIZ ADMINISTRADORA DE BENS PROPRIOS LTDA",
+        "JURITI TREK ADMINISTRADORA DE BENS PROPRIOS LTDA",
+        ""
+      ]
+    }
+  ],
+  "banks": [
+    {
+      "name": "sicoob",
+      "count": 37
+    },
+    {
+      "name": "itau",
+      "count": 19
+    },
+    {
+      "name": "brasil",
+      "count": 17
+    },
+    {
+      "name": "santander",
+      "count": 14
+    },
+    {
+      "name": "mercadolivre",
+      "count": 13
+    },
+    {
+      "name": "bradesco",
+      "count": 8
+    },
+    {
+      "name": "caixa",
+      "count": 4
+    },
+    {
+      "name": "itau_consolidado",
+      "count": 4
+    },
+    {
+      "name": "banco_do_brasil",
+      "count": 3
+    },
+    {
+      "name": "itau_empresa",
+      "count": 2
+    },
+    {
+      "name": "inter",
+      "count": 1
+    }
+  ],
+  "timeSeries": [
+    {
+      "date": "2026-03-03",
+      "value": 3
+    },
+    {
+      "date": "2026-03-04",
+      "value": 24
+    },
+    {
+      "date": "2026-03-05",
+      "value": 16
+    },
+    {
+      "date": "2026-03-06",
+      "value": 23
+    },
+    {
+      "date": "2026-03-09",
+      "value": 21
+    },
+    {
+      "date": "2026-03-10",
+      "value": 21
+    },
+    {
+      "date": "2026-03-11",
+      "value": 19
+    },
+    {
+      "date": "2026-03-12",
+      "value": 24
+    },
+    {
+      "date": "2026-03-13",
+      "value": 37
+    },
+    {
+      "date": "2026-03-16",
+      "value": 65
+    },
+    {
+      "date": "2026-03-17",
+      "value": 24
+    },
+    {
+      "date": "2026-03-18",
+      "value": 13
+    }
+  ],
+  "metrics": {
+    "totalCompanies": 78,
+    "usedCompanies": 39,
+    "unusedCompanies": 39,
+    "totalReconciliations": 290,
+    "coverage": 50.0,
+    "totalCollaborators": 9,
+    "activeCollaborators": 9,
+    "avgReconciliationsPerCollaborator": 32.0,
+    "avgCompaniesPerCollaborator": 4.3
+  }
+}
