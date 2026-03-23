@@ -132,44 +132,72 @@ export default function CollaboratorsTab() {
             />
           </div>
 
-          {/* Temporal Usage Pattern */}
+          {/* Temporal Usage Pattern - Chart */}
           <Card className="bg-white border-slate-200 shadow-sm">
             <CardHeader>
               <CardTitle className="text-lg font-semibold text-slate-900">Padrão Temporal de Uso - {selectedCollab.name}</CardTitle>
-              <p className="text-sm text-slate-600 mt-2">Visualize os dias de uso e as empresas conciliadas em cada período</p>
+              <p className="text-sm text-slate-600 mt-2">Evolução diária de conciliações durante o período</p>
             </CardHeader>
             <CardContent>
-              <div className="space-y-4">
+              <ResponsiveContainer width="100%" height={350}>
+                <LineChart data={selectedCollabTemporal.dailyUsage}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                  <XAxis dataKey="date" tick={{ fontSize: 12 }} />
+                  <YAxis />
+                  <Tooltip 
+                    contentStyle={{ backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: '8px' }}
+                    formatter={(value) => [`${value} conciliações`, 'Operações']}
+                    labelFormatter={(label) => `Data: ${label}`}
+                  />
+                  <Line 
+                    type="monotone" 
+                    dataKey="reconciliations" 
+                    stroke="#3b82f6" 
+                    strokeWidth={3}
+                    dot={{ fill: '#3b82f6', r: 5 }}
+                    activeDot={{ r: 7 }}
+                    name="Conciliações"
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+              <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                <p className="text-sm text-blue-900">
+                  <strong>Insight:</strong> Este colaborador utiliza a ferramenta em {selectedCollabTemporal.totalDaysActive} dias diferentes, 
+                  com média de {(selectedCollab.totalReconciliations / selectedCollabTemporal.totalDaysActive).toFixed(1)} conciliações por dia. 
+                  Período de atividade: {selectedCollabTemporal.firstUseDate} a {selectedCollabTemporal.lastUseDate}.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Daily Details Table */}
+          <Card className="bg-white border-slate-200 shadow-sm">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold text-slate-900">Detalhamento Diário - Empresas Conciliadas</CardTitle>
+              <p className="text-sm text-slate-600 mt-2">Empresas processadas em cada dia</p>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
                 {selectedCollabTemporal.dailyUsage.map((day, idx) => (
                   <div key={idx} className="border border-slate-200 rounded-lg p-4 hover:bg-slate-50 transition-colors">
-                    <div className="flex items-start justify-between mb-3">
+                    <div className="flex items-center justify-between mb-3">
                       <div>
                         <p className="font-semibold text-slate-900">{day.date}</p>
                         <p className="text-sm text-slate-600">{day.reconciliations} conciliação(ões)</p>
                       </div>
                       <div className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
-                        {day.reconciliations} ops
+                        {day.companies.length} empresa(s)
                       </div>
                     </div>
-                    <div className="space-y-2">
-                      <p className="text-xs font-semibold text-slate-700 uppercase">Empresas Conciliadas:</p>
-                      <div className="flex flex-wrap gap-2">
-                        {day.companies.map((company, i) => (
-                          <span key={i} className="bg-slate-100 text-slate-700 px-2 py-1 rounded text-xs">
-                            {company.length > 30 ? company.substring(0, 27) + '...' : company}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="flex flex-wrap gap-2">
+                      {day.companies.map((company, i) => (
+                        <span key={i} className="bg-slate-100 text-slate-700 px-2 py-1 rounded text-xs">
+                          {company.length > 35 ? company.substring(0, 32) + '...' : company}
+                        </span>
+                      ))}
                     </div>
                   </div>
                 ))}
-              </div>
-              <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                <p className="text-sm text-blue-900">
-                  <strong>Insight:</strong> Este colaborador utiliza a ferramenta em {selectedCollabTemporal.totalDaysActive} dias diferentes, 
-                  com média de {(selectedCollab.totalReconciliations / selectedCollabTemporal.totalDaysActive).toFixed(1)} conciliações por dia. 
-                  Padrão de uso próximo ao fechamento: {selectedCollabTemporal.dailyUsage.slice(-2).length > 0 ? 'Sim' : 'Não'}.
-                </p>
               </div>
             </CardContent>
           </Card>
