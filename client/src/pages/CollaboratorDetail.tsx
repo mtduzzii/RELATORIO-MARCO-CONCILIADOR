@@ -289,6 +289,52 @@ export default function CollaboratorDetail() {
                   </div>
                 </div>
 
+                {/* Companies Used vs Not Used */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* Used Companies */}
+                  <div>
+                    <h3 className="text-sm font-semibold text-slate-900 mb-3 uppercase flex items-center gap-2">
+                      <span className="w-3 h-3 bg-green-500 rounded-full"></span>
+                      Empresas Utilizadas no Período
+                    </h3>
+                    <div className="space-y-2 max-h-96 overflow-y-auto">
+                      {currentCollab.companies.length > 0 ? (
+                        currentCollab.companies.map((company, i) => (
+                          <div key={i} className="bg-green-50 border-l-4 border-green-500 rounded p-3">
+                            <p className="text-sm font-medium text-slate-900">{company}</p>
+                            <p className="text-xs text-green-700 mt-1">✓ Utilizada</p>
+                          </div>
+                        ))
+                      ) : (
+                        <p className="text-sm text-slate-500 italic">Nenhuma empresa utilizada</p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Not Used Companies */}
+                  <div>
+                    <h3 className="text-sm font-semibold text-slate-900 mb-3 uppercase flex items-center gap-2">
+                      <span className="w-3 h-3 bg-red-500 rounded-full"></span>
+                      Empresas Não Utilizadas no Período
+                    </h3>
+                    <div className="space-y-2 max-h-96 overflow-y-auto">
+                      {collaboratorsData.find(c => c.name === currentCollab.name)?.companies.length === currentCollab.companies.length ? (
+                        <p className="text-sm text-slate-500 italic">Todas as empresas foram utilizadas</p>
+                      ) : (
+                        collaboratorsData
+                          .find(c => c.name === currentCollab.name)
+                          ?.companies.filter(c => !currentCollab.companies.includes(c))
+                          .map((company, i) => (
+                            <div key={i} className="bg-red-50 border-l-4 border-red-500 rounded p-3">
+                              <p className="text-sm font-medium text-slate-900">{company}</p>
+                              <p className="text-xs text-red-700 mt-1">✗ Não utilizada</p>
+                            </div>
+                          ))
+                      )}
+                    </div>
+                  </div>
+                </div>
+
                 {/* Activity Summary */}
                 <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
                   <p className="text-sm text-blue-900">
