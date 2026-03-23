@@ -144,7 +144,7 @@ export default function CompaniesTab() {
                 <tr>
                   <th className="px-4 py-3 text-left font-semibold text-slate-700">Empresa</th>
                   <th className="px-4 py-3 text-left font-semibold text-slate-700">Status</th>
-                  <th className="px-4 py-3 text-right font-semibold text-slate-700">Conciliações</th>
+                  <th className="px-4 py-3 text-right font-semibold text-slate-700">Volumetria</th>
                   <th className="px-4 py-3 text-center font-semibold text-slate-700">Bancos</th>
                   <th className="px-4 py-3 text-left font-semibold text-slate-700">Última Utilização</th>
                   <th className="px-4 py-3 text-left font-semibold text-slate-700">Responsável</th>
@@ -163,7 +163,7 @@ export default function CompaniesTab() {
                         {company.status === 'used' ? 'Utilizada' : 'Não Utilizada'}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-right text-slate-900">{company.reconciliations.toLocaleString()}</td>
+                    <td className="px-4 py-3 text-right text-slate-900 font-medium">{company.reconciliations.toLocaleString()}</td>
                     <td className="px-4 py-3 text-center text-slate-900">{company.banks}</td>
                     <td className="px-4 py-3 text-slate-600">{company.lastUsed}</td>
                     <td className="px-4 py-3 text-slate-600">{company.responsible}</td>
