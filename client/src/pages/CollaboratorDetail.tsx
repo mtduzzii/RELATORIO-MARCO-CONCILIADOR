@@ -3,40 +3,51 @@ import { useLocation } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { KPICard } from "@/components/KPICard";
 import { 
-  BarChart, Bar, LineChart, Line,
+  LineChart, Line,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer
 } from "recharts";
 import { collaboratorsData, calculateMetrics } from "@/lib/mockData";
 import temporalDataJson from "@/lib/temporalData.json";
-import { ArrowLeft, Users, Clock, TrendingUp, ChevronDown, Calendar, Building2 } from "lucide-react";
+import { ArrowLeft, Calendar, Building2, ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function CollaboratorDetail() {
   const [, setLocation] = useLocation();
   const metrics = calculateMetrics();
-  const [selectedCollaborator, setSelectedCollaborator] = useState<string | null>(null);
+  const [currentCollabIndex, setCurrentCollabIndex] = useState(0);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   
   // Prepare data for charts
   const collaboratorsSorted = [...collaboratorsData].sort((a, b) => b.totalReconciliations - a.totalReconciliations);
 
-  // Get selected collaborator data
-  const selectedCollab = selectedCollaborator 
-    ? collaboratorsData.find(c => c.name === selectedCollaborator)
-    : null;
-
-  const selectedCollabTemporal = selectedCollaborator 
-    ? temporalDataJson.collaboratorTemporal[selectedCollaborator as keyof typeof temporalDataJson.collaboratorTemporal]
-    : null;
+  // Get current collaborator
+  const currentCollab = collaboratorsSorted[currentCollabIndex];
+  const currentCollabTemporal = temporalDataJson.collaboratorTemporal[currentCollab.name as keyof typeof temporalDataJson.collaboratorTemporal];
 
   // Get selected date data
-  const selectedDateData = selectedCollabTemporal && selectedDate
-    ? selectedCollabTemporal.dailyUsage.find(d => d.date === selectedDate)
+  const selectedDateData = currentCollabTemporal && selectedDate
+    ? currentCollabTemporal.dailyUsage.find(d => d.date === selectedDate)
     : null;
 
-  // Calculate utilization for selected collaborator
-  const selectedCollabUtilization = selectedCollab 
-    ? ((selectedCollab.totalReconciliations / (selectedCollab.companiesAttended * 10)) * 100).toFixed(1)
+  // Calculate utilization for current collaborator
+  const currentCollabUtilization = currentCollab 
+    ? ((currentCollab.totalReconciliations / (currentCollab.companiesAttended * 10)) * 100).toFixed(1)
     : 0;
+
+  // Navigation functions
+  const goToPrevious = () => {
+    setCurrentCollabIndex((prev) => (prev === 0 ? collaboratorsSorted.length - 1 : prev - 1));
+    setSelectedDate(null);
+  };
+
+  const goToNext = () => {
+    setCurrentCollabIndex((prev) => (prev === collaboratorsSorted.length - 1 ? 0 : prev + 1));
+    setSelectedDate(null);
+  };
+
+  const goToCollaborator = (index: number) => {
+    setCurrentCollabIndex(index);
+    setSelectedDate(null);
+  };
 
   // Handle chart click to select date
   const handleChartClick = (data: any) => {
@@ -48,7 +59,7 @@ export default function CollaboratorDetail() {
       {/* Header with Back Button */}
       <div className="flex items-center justify-between">
         <button
-          onClick={() => setLocation("/collaborators")}
+          onClick={() => setLocation("/")}
           className="flex items-center gap-2 px-4 py-2 text-slate-700 hover:bg-slate-100 rounded-lg transition-colors"
         >
           <ArrowLeft className="w-5 h-5" />
@@ -58,57 +69,77 @@ export default function CollaboratorDetail() {
         <div className="w-24"></div>
       </div>
 
-      {/* Collaborator Selector - Prominent */}
-      <Card className="bg-gradient-to-r from-blue-50 to-slate-50 border-2 border-blue-300 shadow-lg">
-        <CardHeader>
-          <CardTitle className="text-lg font-semibold text-slate-900">Selecione um Colaborador</CardTitle>
-          <p className="text-sm text-slate-600 mt-1">Escolha um colaborador para visualizar análise completa</p>
-        </CardHeader>
-        <CardContent>
-          <div className="relative">
-            <select 
-              value={selectedCollaborator || ""}
-              onChange={(e) => {
-                setSelectedCollaborator(e.target.value || null);
-                setSelectedDate(null);
-              }}
-              className="w-full px-4 py-4 border-2 border-blue-300 rounded-lg bg-white text-slate-900 font-semibold text-lg focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none cursor-pointer"
+      {/* Collaborator Navigation - Card/Tab Style */}
+      <Card className="bg-white border-slate-200 shadow-sm">
+        <CardContent className="pt-6">
+          <div className="flex items-center justify-between gap-4">
+            <button
+              onClick={goToPrevious}
+              className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+              aria-label="Colaborador anterior"
             >
-              <option value="">Escolha um colaborador...</option>
-              {collaboratorsSorted.map(c => (
-                <option key={c.id} value={c.name}>
-                  {c.name} ({c.totalReconciliations} conciliações)
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="absolute right-4 top-4 w-6 h-6 text-blue-500 pointer-events-none" />
+              <ChevronLeft className="w-6 h-6 text-slate-600" />
+            </button>
+
+            {/* Tabs */}
+            <div className="flex-1 overflow-x-auto">
+              <div className="flex gap-2 pb-2">
+                {collaboratorsSorted.map((collab, idx) => (
+                  <button
+                    key={collab.id}
+                    onClick={() => goToCollaborator(idx)}
+                    className={`px-4 py-3 rounded-lg font-medium whitespace-nowrap transition-all ${
+                      idx === currentCollabIndex
+                        ? 'bg-blue-600 text-white shadow-lg'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }`}
+                  >
+                    {collab.name.split(' ')[0]}
+                    <span className="text-xs ml-1">({collab.totalReconciliations})</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <button
+              onClick={goToNext}
+              className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+              aria-label="Próximo colaborador"
+            >
+              <ChevronRight className="w-6 h-6 text-slate-600" />
+            </button>
+          </div>
+
+          {/* Indicator */}
+          <div className="mt-4 text-center text-sm text-slate-600">
+            {currentCollabIndex + 1} de {collaboratorsSorted.length}
           </div>
         </CardContent>
       </Card>
 
       {/* Individual Collaborator Analysis */}
-      {selectedCollab && selectedCollabTemporal && (
+      {currentCollab && currentCollabTemporal && (
         <>
           {/* Individual KPIs */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <KPICard
               title="Total de Conciliações"
-              value={selectedCollab.totalReconciliations}
-              subtitle={`${((selectedCollab.totalReconciliations / metrics.totalReconciliations) * 100).toFixed(1)}% do total`}
+              value={currentCollab.totalReconciliations}
+              subtitle={`${((currentCollab.totalReconciliations / metrics.totalReconciliations) * 100).toFixed(1)}% do total`}
             />
             <KPICard
               title="Empresas Atendidas"
-              value={selectedCollab.companiesAttended}
+              value={currentCollab.companiesAttended}
               subtitle={`de ${metrics.usedCompanies} utilizadas`}
             />
             <KPICard
               title="Dias Ativos"
-              value={selectedCollabTemporal.totalDaysActive}
-              subtitle={`${selectedCollabTemporal.firstUseDate} a ${selectedCollabTemporal.lastUseDate}`}
+              value={currentCollabTemporal.totalDaysActive}
+              subtitle={`${currentCollabTemporal.firstUseDate} a ${currentCollabTemporal.lastUseDate}`}
             />
             <KPICard
               title="Taxa de Utilização"
-              value={`${selectedCollabUtilization}%`}
+              value={`${currentCollabUtilization}%`}
               subtitle="aproveitamento da carteira"
             />
           </div>
@@ -121,9 +152,9 @@ export default function CollaboratorDetail() {
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={350}>
-                <LineChart data={selectedCollabTemporal.dailyUsage} onClick={(state) => {
+                <LineChart data={currentCollabTemporal.dailyUsage} onClick={(state) => {
                   if (state && state.activeTooltipIndex !== undefined) {
-                    const data = selectedCollabTemporal.dailyUsage[state.activeTooltipIndex];
+                    const data = currentCollabTemporal.dailyUsage[state.activeTooltipIndex];
                     if (data) {
                       handleChartClick(data);
                     }
@@ -209,50 +240,10 @@ export default function CollaboratorDetail() {
             </Card>
           )}
 
-          {/* Daily Usage Summary */}
-          <Card className="bg-white border-slate-200 shadow-sm">
-            <CardHeader>
-              <CardTitle className="text-lg font-semibold text-slate-900">Resumo de Uso Diário</CardTitle>
-              <p className="text-sm text-slate-600 mt-2">Detalhamento de cada dia de atividade</p>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {selectedCollabTemporal.dailyUsage.map((day, idx) => (
-                  <div 
-                    key={idx} 
-                    onClick={() => setSelectedDate(day.date)}
-                    className={`border rounded-lg p-4 cursor-pointer transition-all ${
-                      selectedDate === day.date
-                        ? 'bg-blue-50 border-blue-300 border-2'
-                        : 'bg-white border-slate-200 hover:bg-slate-50'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between mb-3">
-                      <div>
-                        <p className="font-semibold text-slate-900">{day.date}</p>
-                        <p className="text-sm text-slate-600">{day.reconciliations} conciliação(ões)</p>
-                      </div>
-                      <div className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
-                        {day.companies.length} empresa(s)
-                      </div>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {day.companies.map((company, i) => (
-                        <span key={i} className="bg-slate-100 text-slate-700 px-2 py-1 rounded text-xs line-clamp-1">
-                          {company.length > 30 ? company.substring(0, 27) + '...' : company}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
           {/* Detailed Collaborator Report */}
           <Card className="bg-white border-slate-200 shadow-sm">
             <CardHeader>
-              <CardTitle className="text-lg font-semibold text-slate-900">Relatório Detalhado - {selectedCollab.name}</CardTitle>
+              <CardTitle className="text-lg font-semibold text-slate-900">Relatório Detalhado - {currentCollab.name}</CardTitle>
               <p className="text-sm text-slate-600 mt-2">Informações completas de performance e atividade</p>
             </CardHeader>
             <CardContent>
@@ -262,26 +253,14 @@ export default function CollaboratorDetail() {
                   <h3 className="text-sm font-semibold text-slate-900 mb-3 uppercase">Métricas de Performance</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="bg-slate-50 rounded-lg p-4 border border-slate-200">
-                      <p className="text-xs text-slate-600 font-medium uppercase">Conciliações por Dia</p>
-                      <p className="text-2xl font-bold text-slate-900 mt-2">
-                        {(selectedCollab.totalReconciliations / selectedCollabTemporal.totalDaysActive).toFixed(1)}
-                      </p>
-                    </div>
-                    <div className="bg-slate-50 rounded-lg p-4 border border-slate-200">
-                      <p className="text-xs text-slate-600 font-medium uppercase">Empresas por Dia</p>
-                      <p className="text-2xl font-bold text-slate-900 mt-2">
-                        {(selectedCollab.companiesAttended / selectedCollabTemporal.totalDaysActive).toFixed(1)}
-                      </p>
-                    </div>
-                    <div className="bg-slate-50 rounded-lg p-4 border border-slate-200">
                       <p className="text-xs text-slate-600 font-medium uppercase">Participação no Total</p>
                       <p className="text-2xl font-bold text-slate-900 mt-2">
-                        {((selectedCollab.totalReconciliations / metrics.totalReconciliations) * 100).toFixed(1)}%
+                        {((currentCollab.totalReconciliations / metrics.totalReconciliations) * 100).toFixed(1)}%
                       </p>
                     </div>
                     <div className="bg-slate-50 rounded-lg p-4 border border-slate-200">
                       <p className="text-xs text-slate-600 font-medium uppercase">Tempo de Uso</p>
-                      <p className="text-2xl font-bold text-slate-900 mt-2">{selectedCollab.usageHours}h</p>
+                      <p className="text-2xl font-bold text-slate-900 mt-2">{currentCollab.usageHours}h</p>
                     </div>
                   </div>
                 </div>
@@ -290,7 +269,7 @@ export default function CollaboratorDetail() {
                 <div>
                   <h3 className="text-sm font-semibold text-slate-900 mb-3 uppercase">Bancos Utilizados</h3>
                   <div className="flex flex-wrap gap-2">
-                    {selectedCollab.banks.map((bank, i) => (
+                    {currentCollab.banks.map((bank, i) => (
                       <span key={i} className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
                         {bank}
                       </span>
@@ -302,7 +281,7 @@ export default function CollaboratorDetail() {
                 <div>
                   <h3 className="text-sm font-semibold text-slate-900 mb-3 uppercase">Empresas Atendidas</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                    {selectedCollab.companies.map((company, i) => (
+                    {currentCollab.companies.map((company, i) => (
                       <div key={i} className="bg-slate-50 border border-slate-200 rounded p-2">
                         <p className="text-sm text-slate-900">{company}</p>
                       </div>
@@ -313,9 +292,9 @@ export default function CollaboratorDetail() {
                 {/* Activity Summary */}
                 <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
                   <p className="text-sm text-blue-900">
-                    <strong>Resumo:</strong> {selectedCollab.name} realizou {selectedCollab.totalReconciliations} conciliações 
-                    em {selectedCollabTemporal.totalDaysActive} dias, atendendo {selectedCollab.companiesAttended} empresas 
-                    com {selectedCollab.banks.length} bancos diferentes. Participação de {((selectedCollab.totalReconciliations / metrics.totalReconciliations) * 100).toFixed(1)}% 
+                    <strong>Resumo:</strong> {currentCollab.name} realizou {currentCollab.totalReconciliations} conciliações 
+                    em {currentCollabTemporal.totalDaysActive} dias, atendendo {currentCollab.companiesAttended} empresas 
+                    com {currentCollab.banks.length} bancos diferentes. Participação de {((currentCollab.totalReconciliations / metrics.totalReconciliations) * 100).toFixed(1)}% 
                     do volume total de conciliações da equipe.
                   </p>
                 </div>
@@ -323,16 +302,6 @@ export default function CollaboratorDetail() {
             </CardContent>
           </Card>
         </>
-      )}
-
-      {!selectedCollab && (
-        <Card className="bg-slate-50 border border-dashed border-slate-300">
-          <CardContent className="pt-12 pb-12 text-center">
-            <Users className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-            <p className="text-slate-600 font-medium text-lg">Selecione um colaborador acima</p>
-            <p className="text-sm text-slate-500 mt-2">Escolha um colaborador no seletor para visualizar análise completa</p>
-          </CardContent>
-        </Card>
       )}
     </div>
   );
