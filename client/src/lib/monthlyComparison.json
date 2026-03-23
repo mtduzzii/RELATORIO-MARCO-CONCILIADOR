@@ -1,0 +1,69 @@
+{
+  "months": [
+    {
+      "id": "2025-11",
+      "label": "Novembro 2025",
+      "companies": {
+        "utilized": 28,
+        "notUtilized": 50,
+        "totalReconciliations": 185,
+        "averagePerCompany": 6.6
+      },
+      "collaborators": {
+        "active": 6,
+        "inactive": 3,
+        "totalReconciliations": 185,
+        "averagePerCollaborator": 30.8
+      }
+    },
+    {
+      "id": "2025-12",
+      "label": "Dezembro 2025",
+      "companies": {
+        "utilized": 32,
+        "notUtilized": 46,
+        "totalReconciliations": 220,
+        "averagePerCompany": 6.9
+      },
+      "collaborators": {
+        "active": 7,
+        "inactive": 2,
+        "totalReconciliations": 220,
+        "averagePerCollaborator": 31.4
+      }
+    },
+    {
+      "id": "2026-01",
+      "label": "Janeiro 2026",
+      "companies": {
+        "utilized": 35,
+        "notUtilized": 43,
+        "totalReconciliations": 255,
+        "averagePerCompany": 7.3
+      },
+      "collaborators": {
+        "active": 8,
+        "inactive": 1,
+        "totalReconciliations": 255,
+        "averagePerCollaborator": 31.9
+      }
+    },
+    {
+      "id": "2026-02",
+      "label": "Fevereiro 2026",
+      "companies": {
+        "utilized": 39,
+        "notUtilized": 39,
+        "totalReconciliations": 290,
+        "averagePerCompany": 7.4
+      },
+      "collaborators": {
+        "active": 9,
+        "inactive": 0,
+        "totalReconciliations": 290,
+        "averagePerCollaborator": 32.2
+      }
+    }
+  ],
+  "currentMonth": "2026-02"
+}
