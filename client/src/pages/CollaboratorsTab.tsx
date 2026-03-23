@@ -86,6 +86,157 @@ export default function CollaboratorsTab() {
         />
       </div>
 
+      {/* General Overview - Collaborators Summary */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Productivity Ranking */}
+        <Card className="bg-white border-slate-200 shadow-sm">
+          <CardHeader>
+            <CardTitle className="text-lg font-semibold text-slate-900">Ranking de Produtividade</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={collaboratorsSorted.map(c => ({
+                name: c.name.split(' ')[0],
+                reconciliations: c.totalReconciliations,
+                companies: c.companiesAttended,
+              }))} layout="vertical">
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis type="number" />
+                <YAxis dataKey="name" type="category" width={80} tick={{ fontSize: 12 }} />
+                <Tooltip />
+                <Bar dataKey="reconciliations" fill="#3b82f6" radius={[0, 8, 8, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        {/* Usage Hours */}
+        <Card className="bg-white border-slate-200 shadow-sm">
+          <CardHeader>
+            <CardTitle className="text-lg font-semibold text-slate-900">Tempo de Uso Mensal</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={collaboratorsSorted.map(c => ({
+                name: c.name.split(' ')[0],
+                hours: c.usageHours,
+              }))}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis dataKey="name" />
+                <YAxis />
+                <Tooltip />
+                <Bar dataKey="hours" fill="#10b981" radius={[8, 8, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Utilization Ranking Table - General */}
+      <Card className="bg-white border-slate-200 shadow-sm">
+        <CardHeader>
+          <CardTitle className="text-lg font-semibold text-slate-900">Ranking de Utilização</CardTitle>
+          <p className="text-sm text-slate-600 mt-2">Comparativo entre empresas atendidas vs empresas utilizadas com percentual de aproveitamento</p>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="bg-slate-50 border-b border-slate-200">
+                <tr>
+                  <th className="px-4 py-3 text-left font-semibold text-slate-700">Colaborador</th>
+                  <th className="px-4 py-3 text-center font-semibold text-slate-700">Empresas Atendidas</th>
+                  <th className="px-4 py-3 text-center font-semibold text-slate-700">Conciliações</th>
+                  <th className="px-4 py-3 text-right font-semibold text-slate-700">Taxa de Utilização</th>
+                </tr>
+              </thead>
+              <tbody>
+                {utilizationRanking.map((item, idx) => (
+                  <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50'}>
+                    <td className="px-4 py-3 font-medium text-slate-900">{item.name}</td>
+                    <td className="px-4 py-3 text-center text-slate-900">{item.attended}</td>
+                    <td className="px-4 py-3 text-center text-slate-900 font-medium">{item.utilized}</td>
+                    <td className="px-4 py-3 text-right">
+                      <div className="flex items-center justify-end gap-2">
+                        <div className="w-20 bg-slate-200 rounded-full h-2">
+                          <div 
+                            className="bg-blue-500 h-2 rounded-full" 
+                            style={{ width: `${Math.min(parseFloat(item.percentage as string), 100)}%` }}
+                          />
+                        </div>
+                        <span className="text-slate-900 font-medium w-12 text-right">{item.percentage}%</span>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Detailed Collaborators Table - General */}
+      <Card className="bg-white border-slate-200 shadow-sm">
+        <CardHeader>
+          <CardTitle className="text-lg font-semibold text-slate-900">Relatório Detalhado de Colaboradores</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="bg-slate-50 border-b border-slate-200">
+                <tr>
+                  <th className="px-4 py-3 text-left font-semibold text-slate-700">Colaborador</th>
+                  <th className="px-4 py-3 text-right font-semibold text-slate-700">Conciliações</th>
+                  <th className="px-4 py-3 text-center font-semibold text-slate-700">Empresas</th>
+                  <th className="px-4 py-3 text-right font-semibold text-slate-700">Horas/Mês</th>
+                  <th className="px-4 py-3 text-left font-semibold text-slate-700">Bancos</th>
+                  <th className="px-4 py-3 text-left font-semibold text-slate-700">Participação</th>
+                </tr>
+              </thead>
+              <tbody>
+                {collaboratorsSorted.map((collaborator, idx) => {
+                  const participation = ((collaborator.totalReconciliations / metrics.totalReconciliations) * 100).toFixed(1);
+                  return (
+                    <tr key={collaborator.id} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50'}>
+                      <td className="px-4 py-3 font-medium text-slate-900">{collaborator.name}</td>
+                      <td className="px-4 py-3 text-right text-slate-900">{collaborator.totalReconciliations.toLocaleString()}</td>
+                      <td className="px-4 py-3 text-center text-slate-900">{collaborator.companiesAttended}</td>
+                      <td className="px-4 py-3 text-right text-slate-900">{collaborator.usageHours}</td>
+                      <td className="px-4 py-3 text-slate-600 text-xs">
+                        <div className="flex flex-wrap gap-1">
+                          {collaborator.banks.map((bank, i) => (
+                            <span key={i} className="bg-blue-100 text-blue-700 px-2 py-1 rounded">
+                              {bank.split(' ')[0]}
+                            </span>
+                          ))}
+                        </div>
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-2">
+                          <div className="w-24 bg-slate-200 rounded-full h-2">
+                            <div 
+                              className="bg-blue-500 h-2 rounded-full" 
+                              style={{ width: `${participation}%` }}
+                            />
+                          </div>
+                          <span className="text-slate-900 font-medium">{participation}%</span>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Divider */}
+      <div className="border-t-2 border-slate-300 my-8"></div>
+      <div className="text-center mb-8">
+        <h2 className="text-2xl font-bold text-slate-900">Análise Detalhada por Colaborador</h2>
+        <p className="text-slate-600 mt-2">Selecione um colaborador abaixo para visualizar dados específicos</p>
+      </div>
+
       {/* Collaborator Selector */}
       <Card className="bg-white border-slate-200 shadow-sm">
         <CardHeader>
@@ -352,47 +503,7 @@ export default function CollaboratorsTab() {
         </>
       )}
 
-      {/* Ranking de Utilização - Global Context */}
-      <Card className="bg-white border-slate-200 shadow-sm">
-        <CardHeader>
-          <CardTitle className="text-lg font-semibold text-slate-900">Ranking de Utilização - Contexto Geral</CardTitle>
-          <p className="text-sm text-slate-600 mt-2">Comparativo entre todos os colaboradores</p>
-        </CardHeader>
-        <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-slate-50 border-b border-slate-200">
-                <tr>
-                  <th className="px-4 py-3 text-left font-semibold text-slate-700">Colaborador</th>
-                  <th className="px-4 py-3 text-center font-semibold text-slate-700">Empresas Atendidas</th>
-                  <th className="px-4 py-3 text-center font-semibold text-slate-700">Conciliações</th>
-                  <th className="px-4 py-3 text-right font-semibold text-slate-700">Taxa de Utilização</th>
-                </tr>
-              </thead>
-              <tbody>
-                {utilizationRanking.map((item, idx) => (
-                  <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50'}>
-                    <td className="px-4 py-3 font-medium text-slate-900">{item.name}</td>
-                    <td className="px-4 py-3 text-center text-slate-900">{item.attended}</td>
-                    <td className="px-4 py-3 text-center text-slate-900 font-medium">{item.utilized}</td>
-                    <td className="px-4 py-3 text-right">
-                      <div className="flex items-center justify-end gap-2">
-                        <div className="w-20 bg-slate-200 rounded-full h-2">
-                          <div 
-                            className="bg-blue-500 h-2 rounded-full" 
-                            style={{ width: `${Math.min(parseFloat(item.percentage as string), 100)}%` }}
-                          />
-                        </div>
-                        <span className="text-slate-900 font-medium w-12 text-right">{item.percentage}%</span>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </CardContent>
-      </Card>
+
     </div>
   );
 }
