@@ -1,0 +1,484 @@
+{
+  "collaboratorTemporal": {
+    "LUAN": {
+      "name": "LUAN",
+      "dailyUsage": [
+        {
+          "date": "2026-03-03",
+          "reconciliations": 1,
+          "companies": [
+            "VIEWMED INDUSTRIA E COMERCIO DE PRODUTOS MEDICOS LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-04",
+          "reconciliations": 3,
+          "companies": [
+            "VIEWMED INDUSTRIA E COMERCIO DE PRODUTOS MEDICOS LTDA",
+            "A E R AUTO TAPECARIA LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-12",
+          "reconciliations": 1,
+          "companies": [
+            "METALSERT FUNDICAO LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-13",
+          "reconciliations": 5,
+          "companies": [
+            "L M ALIMENTOS SAUDAVEIS LTDA",
+            "TRINDADE E PERDIZ ADMINISTRADORA DE BENS PROPRIOS LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-16",
+          "reconciliations": 3,
+          "companies": [
+            "JURITI TREK ADMINISTRADORA DE BENS PROPRIOS LTDA",
+            "TRINDADE E PERDIZ ADMINISTRADORA DE BENS PROPRIOS LTDA"
+          ]
+        }
+      ],
+      "totalDaysActive": 5,
+      "firstUseDate": "2026-03-03",
+      "lastUseDate": "2026-03-16"
+    },
+    "ALEXANDRE": {
+      "name": "ALEXANDRE",
+      "dailyUsage": [
+        {
+          "date": "2026-03-03",
+          "reconciliations": 2,
+          "companies": [
+            "VIEWMED INDUSTRIA E COMERCIO DE PRODUTOS MEDICOS LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-04",
+          "reconciliations": 16,
+          "companies": [
+            "",
+            "VIEWMED INDUSTRIA E COMERCIO DE PRODUTOS MEDICOS LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-05",
+          "reconciliations": 13,
+          "companies": [
+            "",
+            "VIEWMED INDUSTRIA E COMERCIO DE PRODUTOS MEDICOS LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-06",
+          "reconciliations": 18,
+          "companies": [
+            "",
+            "VIEWMED INDUSTRIA E COMERCIO DE PRODUTOS MEDICOS LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-09",
+          "reconciliations": 12,
+          "companies": [
+            "",
+            "VIEWMED INDUSTRIA E COMERCIO DE PRODUTOS MEDICOS LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-17",
+          "reconciliations": 2,
+          "companies": [
+            "JUMAS EQUIPAMENTOS MEDICOS LTDA"
+          ]
+        }
+      ],
+      "totalDaysActive": 6,
+      "firstUseDate": "2026-03-03",
+      "lastUseDate": "2026-03-17"
+    },
+    "MAYARA": {
+      "name": "MAYARA",
+      "dailyUsage": [
+        {
+          "date": "2026-03-04",
+          "reconciliations": 3,
+          "companies": [
+            "PATAGONIA CAPITAL GESTORA DE RECURSOS LTDA",
+            ""
+          ]
+        },
+        {
+          "date": "2026-03-09",
+          "reconciliations": 3,
+          "companies": [
+            "DELTRONIX EQUIPAMENTOS LTDA",
+            "PULSEMOTO RP COMERCIO DE MOTOCICLETAS LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-11",
+          "reconciliations": 3,
+          "companies": [
+            "PULSEMOTO RP COMERCIO DE MOTOCICLETAS LTDA",
+            "BRASMEDICAL INDUSTRIA E COMERCIO DE PRODUTOS PARA SAUDE LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-12",
+          "reconciliations": 1,
+          "companies": [
+            ""
+          ]
+        },
+        {
+          "date": "2026-03-13",
+          "reconciliations": 1,
+          "companies": [
+            "PULSEMOTO RP COMERCIO DE MOTOCICLETAS LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-16",
+          "reconciliations": 18,
+          "companies": [
+            "",
+            "EQUIP MEDICAL PRODUTOS PARA SAÚDE LTDA",
+            "ARAUCAN INDUSTRIA E COMERCIO DE PLASTICOS LTDA",
+            "BRASMEDICAL INDUSTRIA E COMERCIO DE PRODUTOS PARA SAUDE LTDA",
+            "PATAGONIA CAPITAL GESTORA DE RECURSOS LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-17",
+          "reconciliations": 4,
+          "companies": [
+            "PATAGONIA CAPITAL GESTORA DE RECURSOS LTDA",
+            ""
+          ]
+        }
+      ],
+      "totalDaysActive": 7,
+      "firstUseDate": "2026-03-04",
+      "lastUseDate": "2026-03-17"
+    },
+    "BRUNO": {
+      "name": "BRUNO",
+      "dailyUsage": [
+        {
+          "date": "2026-03-04",
+          "reconciliations": 2,
+          "companies": [
+            "HOSPEQ ASSISTÊNCIA TÉCNICA",
+            "HOSPEQ COMÉRCIO E MANUTENÇÃO DE EQUIPAMENTOS"
+          ]
+        },
+        {
+          "date": "2026-03-05",
+          "reconciliations": 3,
+          "companies": [
+            "HOSPEQ ASSISTÊNCIA TÉCNICA",
+            "GIROTTI COMPONENTES E SISTEMAS DE INJECAO DIESEL LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-06",
+          "reconciliations": 2,
+          "companies": [
+            "GIOVANNA GABELLINI CAIS DE SOUZA"
+          ]
+        },
+        {
+          "date": "2026-03-12",
+          "reconciliations": 9,
+          "companies": [
+            "",
+            "AD INSTRUMENTOS CIRÚRGICOS IMPORTAÇÃO E EXPORTAÇÃO LTDA",
+            "A E R AUTO TAPECARIA LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-13",
+          "reconciliations": 16,
+          "companies": [
+            "",
+            "BRISKER DISTRIBUIDORA MG LTDA",
+            "AD INSTRUMENTOS CIRÚRGICOS IMPORTAÇÃO E EXPORTAÇÃO LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-16",
+          "reconciliations": 16,
+          "companies": [
+            "BRISKER DISTRIBUIDORA MG LTDA",
+            "",
+            "BRISKER GROUP LTDA",
+            "AD INSTRUMENTOS CIRÚRGICOS IMPORTAÇÃO E EXPORTAÇÃO LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-17",
+          "reconciliations": 1,
+          "companies": [
+            "BRISKER GROUP LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-18",
+          "reconciliations": 8,
+          "companies": [
+            "",
+            "BRISKER GROUP LTDA",
+            "G P FERRARI DOS SANTOS LTDA "
+          ]
+        }
+      ],
+      "totalDaysActive": 8,
+      "firstUseDate": "2026-03-04",
+      "lastUseDate": "2026-03-18"
+    },
+    "JULIANA": {
+      "name": "JULIANA",
+      "dailyUsage": [
+        {
+          "date": "2026-03-06",
+          "reconciliations": 2,
+          "companies": [
+            "TAUANA COMERCIO E IND LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-10",
+          "reconciliations": 5,
+          "companies": [
+            "",
+            "TAUANA COMERCIO E IND LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-11",
+          "reconciliations": 6,
+          "companies": [
+            "",
+            "TAUANA COMERCIO E IND LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-12",
+          "reconciliations": 2,
+          "companies": [
+            "",
+            "TAUANA COMERCIO E IND LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-13",
+          "reconciliations": 2,
+          "companies": [
+            "",
+            "TAUANA COMERCIO E IND LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-16",
+          "reconciliations": 5,
+          "companies": [
+            "IMPERIO PECAS AUTOMOTIVAS RP EIRELI"
+          ]
+        },
+        {
+          "date": "2026-03-17",
+          "reconciliations": 8,
+          "companies": [
+            "",
+            "IMPERIO PECAS AUTOMOTIVAS RP EIRELI"
+          ]
+        }
+      ],
+      "totalDaysActive": 7,
+      "firstUseDate": "2026-03-06",
+      "lastUseDate": "2026-03-17"
+    },
+    "CAIO": {
+      "name": "CAIO",
+      "dailyUsage": [
+        {
+          "date": "2026-03-06",
+          "reconciliations": 1,
+          "companies": [
+            "TECNICA DE FLUIDOS BRASIL S.A"
+          ]
+        }
+      ],
+      "totalDaysActive": 1,
+      "firstUseDate": "2026-03-06",
+      "lastUseDate": "2026-03-06"
+    },
+    "ISABELLA": {
+      "name": "ISABELLA",
+      "dailyUsage": [
+        {
+          "date": "2026-03-09",
+          "reconciliations": 3,
+          "companies": [
+            "CICILLINI LTDA",
+            "DANIEL DE AGUIAR CARNEIRO LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-10",
+          "reconciliations": 15,
+          "companies": [
+            "MRKF IMPORTAÇÃO E COMERCIO LTDA",
+            "MR ACESSORIOS LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-11",
+          "reconciliations": 4,
+          "companies": [
+            "NEUBAUER PARTICIPAÇÕES LTDA",
+            "HOUS ARQUITETURA + ATELIE LTDA",
+            "TAVARES & WIGHTMAN - SERVICOS DE PROPAGANDA LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-12",
+          "reconciliations": 6,
+          "companies": [
+            "CRISTO REI ADMINISTRADORA DE IMOVEIS  LTDA",
+            "EVOLUTION RACING INDUSTRIA E COMERCIO LTDA",
+            "VANESSA DE CARVALHO CICILLINI LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-13",
+          "reconciliations": 8,
+          "companies": [
+            "CICILLINI LTDA",
+            "EVOLUTION RACING INDUSTRIA E COMERCIO LTDA",
+            "VANESSA DE CARVALHO CICILLINI LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-16",
+          "reconciliations": 6,
+          "companies": [
+            "M2 RP PRESTACAO DE SERVICOS LTDA",
+            "CICILLINI LTDA",
+            "M1 - CM PARTICIPACOES E ADMINISTRACAO",
+            "M4 - CM PARTICIPACOES E ADMINISTRACAO LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-17",
+          "reconciliations": 1,
+          "companies": [
+            "VOX CONTACT CENTER CORRETORA DE SEGUROS LTDA"
+          ]
+        }
+      ],
+      "totalDaysActive": 7,
+      "firstUseDate": "2026-03-09",
+      "lastUseDate": "2026-03-17"
+    },
+    "GUSTAVO": {
+      "name": "GUSTAVO",
+      "dailyUsage": [
+        {
+          "date": "2026-03-09",
+          "reconciliations": 3,
+          "companies": [
+            "DELTRONIX EQUIPAMENTOS LTDA",
+            "TAUANA COMERCIO E IND LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-10",
+          "reconciliations": 1,
+          "companies": [
+            "TAUANA COMERCIO E IND LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-11",
+          "reconciliations": 2,
+          "companies": [
+            "PULSEMOTO RP COMERCIO DE MOTOCICLETAS LTDA",
+            "TAUANA COMERCIO E IND LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-12",
+          "reconciliations": 4,
+          "companies": [
+            "PULSEMOTO RP COMERCIO DE MOTOCICLETAS LTDA",
+            "TAUANA COMERCIO E IND LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-16",
+          "reconciliations": 17,
+          "companies": [
+            "PATAGONIA CAPITAL GESTORA DE RECURSOS LTDA",
+            "EQUIP MEDICAL PRODUTOS PARA SAÚDE LTDA",
+            "ARAUCAN INDUSTRIA E COMERCIO DE PLASTICOS LTDA",
+            "IMPERIO PECAS AUTOMOTIVAS RP EIRELI"
+          ]
+        }
+      ],
+      "totalDaysActive": 5,
+      "firstUseDate": "2026-03-09",
+      "lastUseDate": "2026-03-16"
+    },
+    "FERNANDA DUZZI": {
+      "name": "FERNANDA DUZZI",
+      "dailyUsage": [
+        {
+          "date": "2026-03-11",
+          "reconciliations": 4,
+          "companies": [
+            "L M ALIMENTOS SAUDAVEIS LTDA",
+            "METALSERT FUNDICAO LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-12",
+          "reconciliations": 1,
+          "companies": [
+            "TRINDADE E PERDIZ ADMINISTRADORA DE BENS PROPRIOS LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-13",
+          "reconciliations": 5,
+          "companies": [
+            "JURITI TREK ADMINISTRADORA DE BENS PROPRIOS LTDA",
+            "METALSERT FUNDICAO LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-17",
+          "reconciliations": 8,
+          "companies": [
+            "L M ALIMENTOS SAUDAVEIS LTDA"
+          ]
+        },
+        {
+          "date": "2026-03-18",
+          "reconciliations": 5,
+          "companies": [
+            "L M ALIMENTOS SAUDAVEIS LTDA",
+            ""
+          ]
+        }
+      ],
+      "totalDaysActive": 5,
+      "firstUseDate": "2026-03-11",
+      "lastUseDate": "2026-03-18"
+    }
+  }
+}

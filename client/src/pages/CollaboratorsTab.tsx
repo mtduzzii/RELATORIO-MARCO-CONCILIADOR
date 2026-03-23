@@ -1,20 +1,23 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { KPICard } from "@/components/KPICard";
 import { 
-  BarChart, Bar, LineChart, Line, ScatterChart, Scatter,
+  BarChart, Bar, LineChart, Line,
   XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer
 } from "recharts";
 import { collaboratorsData, calculateMetrics } from "@/lib/mockData";
-import { Users, Clock, Briefcase, TrendingUp } from "lucide-react";
+import temporalDataJson from "@/lib/temporalData.json";
+import { Users, Clock, Briefcase, TrendingUp, ChevronDown } from "lucide-react";
 
 export default function CollaboratorsTab() {
   const metrics = calculateMetrics();
+  const [selectedCollaborator, setSelectedCollaborator] = useState<string | null>(null);
   
   // Prepare data for charts
   const collaboratorsSorted = [...collaboratorsData].sort((a, b) => b.totalReconciliations - a.totalReconciliations);
 
   const productivityData = collaboratorsSorted.map(c => ({
-    name: c.name.split(' ')[0], // First name only for space
+    name: c.name.split(' ')[0],
     reconciliations: c.totalReconciliations,
     companies: c.companiesAttended,
   }));
@@ -24,11 +27,29 @@ export default function CollaboratorsTab() {
     hours: c.usageHours,
   }));
 
-  const concentrationData = collaboratorsSorted.map((c, idx) => ({
-    name: c.name.split(' ')[0],
-    percentage: ((c.totalReconciliations / metrics.totalReconciliations) * 100).toFixed(1),
-    cumulative: collaboratorsSorted.slice(0, idx + 1).reduce((sum, col) => sum + col.totalReconciliations, 0),
-  }));
+  // Get selected collaborator data
+  const selectedCollab = selectedCollaborator 
+    ? collaboratorsData.find(c => c.name === selectedCollaborator)
+    : null;
+
+  const selectedCollabTemporal = selectedCollaborator 
+    ? temporalDataJson.collaboratorTemporal[selectedCollaborator as keyof typeof temporalDataJson.collaboratorTemporal]
+    : null;
+
+  // Calculate utilization ranking
+  const utilizationRanking = collaboratorsSorted.map(c => {
+    const totalCompanies = c.companiesAttended;
+    const utilizationPercentage = totalCompanies > 0 
+      ? ((c.totalReconciliations / (totalCompanies * 10)) * 100).toFixed(1)
+      : 0;
+    
+    return {
+      name: c.name,
+      attended: c.companiesAttended,
+      utilized: c.totalReconciliations,
+      percentage: utilizationPercentage,
+    };
+  });
 
   return (
     <div className="space-y-6">
@@ -59,6 +80,101 @@ export default function CollaboratorsTab() {
           icon={<Clock className="w-8 h-8" />}
         />
       </div>
+
+      {/* Collaborator Selector */}
+      <Card className="bg-white border-slate-200 shadow-sm">
+        <CardHeader>
+          <CardTitle className="text-lg font-semibold text-slate-900">Análise Individual por Colaborador</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="relative">
+            <select 
+              value={selectedCollaborator || ""}
+              onChange={(e) => setSelectedCollaborator(e.target.value || null)}
+              className="w-full px-4 py-3 border border-slate-300 rounded-lg bg-white text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none cursor-pointer"
+            >
+              <option value="">Selecione um colaborador para análise detalhada...</option>
+              {collaboratorsSorted.map(c => (
+                <option key={c.id} value={c.name}>
+                  {c.name} ({c.totalReconciliations} conciliações)
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="absolute right-4 top-3.5 w-5 h-5 text-slate-400 pointer-events-none" />
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Individual Collaborator Analysis */}
+      {selectedCollab && selectedCollabTemporal && (
+        <>
+          {/* Individual KPIs */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <KPICard
+              title="Total de Conciliações"
+              value={selectedCollab.totalReconciliations}
+              subtitle={`${((selectedCollab.totalReconciliations / metrics.totalReconciliations) * 100).toFixed(1)}% do total`}
+            />
+            <KPICard
+              title="Empresas Atendidas"
+              value={selectedCollab.companiesAttended}
+              subtitle={`de ${metrics.usedCompanies} utilizadas`}
+            />
+            <KPICard
+              title="Dias Ativos"
+              value={selectedCollabTemporal.totalDaysActive}
+              subtitle={`de ${selectedCollabTemporal.firstUseDate} a ${selectedCollabTemporal.lastUseDate}`}
+            />
+            <KPICard
+              title="Bancos Utilizados"
+              value={selectedCollab.banks.length}
+              subtitle={selectedCollab.banks.slice(0, 2).join(", ")}
+            />
+          </div>
+
+          {/* Temporal Usage Pattern */}
+          <Card className="bg-white border-slate-200 shadow-sm">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold text-slate-900">Padrão Temporal de Uso - {selectedCollab.name}</CardTitle>
+              <p className="text-sm text-slate-600 mt-2">Visualize os dias de uso e as empresas conciliadas em cada período</p>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {selectedCollabTemporal.dailyUsage.map((day, idx) => (
+                  <div key={idx} className="border border-slate-200 rounded-lg p-4 hover:bg-slate-50 transition-colors">
+                    <div className="flex items-start justify-between mb-3">
+                      <div>
+                        <p className="font-semibold text-slate-900">{day.date}</p>
+                        <p className="text-sm text-slate-600">{day.reconciliations} conciliação(ões)</p>
+                      </div>
+                      <div className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
+                        {day.reconciliations} ops
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <p className="text-xs font-semibold text-slate-700 uppercase">Empresas Conciliadas:</p>
+                      <div className="flex flex-wrap gap-2">
+                        {day.companies.map((company, i) => (
+                          <span key={i} className="bg-slate-100 text-slate-700 px-2 py-1 rounded text-xs">
+                            {company.length > 30 ? company.substring(0, 27) + '...' : company}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                <p className="text-sm text-blue-900">
+                  <strong>Insight:</strong> Este colaborador utiliza a ferramenta em {selectedCollabTemporal.totalDaysActive} dias diferentes, 
+                  com média de {(selectedCollab.totalReconciliations / selectedCollabTemporal.totalDaysActive).toFixed(1)} conciliações por dia. 
+                  Padrão de uso próximo ao fechamento: {selectedCollabTemporal.dailyUsage.slice(-2).length > 0 ? 'Sim' : 'Não'}.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </>
+      )}
 
       {/* Charts Row 1 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -99,7 +215,55 @@ export default function CollaboratorsTab() {
         </Card>
       </div>
 
-      {/* Detailed Table */}
+      {/* Utilization Ranking Table */}
+      <Card className="bg-white border-slate-200 shadow-sm">
+        <CardHeader>
+          <CardTitle className="text-lg font-semibold text-slate-900">Ranking de Utilização</CardTitle>
+          <p className="text-sm text-slate-600 mt-2">Comparativo entre empresas atendidas vs empresas utilizadas com percentual de aproveitamento</p>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="bg-slate-50 border-b border-slate-200">
+                <tr>
+                  <th className="px-4 py-3 text-left font-semibold text-slate-700">Colaborador</th>
+                  <th className="px-4 py-3 text-center font-semibold text-slate-700">Empresas Atendidas</th>
+                  <th className="px-4 py-3 text-center font-semibold text-slate-700">Conciliações</th>
+                  <th className="px-4 py-3 text-right font-semibold text-slate-700">Taxa de Utilização</th>
+                </tr>
+              </thead>
+              <tbody>
+                {utilizationRanking.map((item, idx) => (
+                  <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50'}>
+                    <td className="px-4 py-3 font-medium text-slate-900">{item.name}</td>
+                    <td className="px-4 py-3 text-center text-slate-900">{item.attended}</td>
+                    <td className="px-4 py-3 text-center text-slate-900 font-medium">{item.utilized}</td>
+                    <td className="px-4 py-3 text-right">
+                      <div className="flex items-center justify-end gap-2">
+                        <div className="w-20 bg-slate-200 rounded-full h-2">
+                          <div 
+                            className="bg-blue-500 h-2 rounded-full" 
+                            style={{ width: `${Math.min(parseFloat(item.percentage as string), 100)}%` }}
+                          />
+                        </div>
+                        <span className="text-slate-900 font-medium w-12 text-right">{item.percentage}%</span>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-4 p-4 bg-slate-50 rounded-lg border border-slate-200">
+            <p className="text-xs text-slate-600">
+              <strong>Nota:</strong> A taxa de utilização compara o volume de conciliações realizadas com o potencial de empresas atendidas. 
+              Uma taxa alta indica boa produtividade e aproveitamento da carteira.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Detailed Collaborators Table */}
       <Card className="bg-white border-slate-200 shadow-sm">
         <CardHeader>
           <CardTitle className="text-lg font-semibold text-slate-900">Relatório Detalhado de Colaboradores</CardTitle>
@@ -152,41 +316,6 @@ export default function CollaboratorsTab() {
               </tbody>
             </table>
           </div>
-        </CardContent>
-      </Card>
-
-      {/* Distribution Analysis */}
-      <Card className="bg-white border-slate-200 shadow-sm">
-        <CardHeader>
-          <CardTitle className="text-lg font-semibold text-slate-900">Análise de Concentração (Pareto)</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            {concentrationData.map((item, idx) => {
-              const cumulativePercentage = (
-                collaboratorsSorted.slice(0, idx + 1).reduce((sum, c) => sum + c.totalReconciliations, 0) / 
-                metrics.totalReconciliations * 100
-              ).toFixed(1);
-              return (
-                <div key={idx} className="space-y-2">
-                  <div className="flex justify-between items-center">
-                    <span className="font-medium text-slate-900">{item.name}</span>
-                    <span className="text-sm text-slate-600">{item.percentage}% (Acumulado: {cumulativePercentage}%)</span>
-                  </div>
-                  <div className="w-full bg-slate-200 rounded-full h-2">
-                    <div 
-                      className="bg-blue-500 h-2 rounded-full" 
-                      style={{ width: `${item.percentage}%` }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          <p className="text-xs text-slate-600 mt-4 pt-4 border-t border-slate-200">
-            A análise de Pareto mostra como a volumetria de conciliações está distribuída entre os colaboradores. 
-            Uma distribuição equilibrada indica boa cobertura operacional.
-          </p>
         </CardContent>
       </Card>
     </div>
