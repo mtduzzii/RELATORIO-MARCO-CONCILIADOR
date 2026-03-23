@@ -7,11 +7,12 @@ import {
 } from "recharts";
 import { collaboratorsData, calculateMetrics } from "@/lib/mockData";
 import temporalDataJson from "@/lib/temporalData.json";
-import { Users, Clock, Briefcase, TrendingUp, ChevronDown } from "lucide-react";
+import { Users, Clock, Briefcase, TrendingUp, ChevronDown, Calendar, Building2 } from "lucide-react";
 
 export default function CollaboratorsTab() {
   const metrics = calculateMetrics();
   const [selectedCollaborator, setSelectedCollaborator] = useState<string | null>(null);
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
   
   // Prepare data for charts
   const collaboratorsSorted = [...collaboratorsData].sort((a, b) => b.totalReconciliations - a.totalReconciliations);
@@ -36,6 +37,11 @@ export default function CollaboratorsTab() {
     ? temporalDataJson.collaboratorTemporal[selectedCollaborator as keyof typeof temporalDataJson.collaboratorTemporal]
     : null;
 
+  // Get selected date data
+  const selectedDateData = selectedCollabTemporal && selectedDate
+    ? selectedCollabTemporal.dailyUsage.find(d => d.date === selectedDate)
+    : null;
+
   // Calculate utilization ranking
   const utilizationRanking = collaboratorsSorted.map(c => {
     const totalCompanies = c.companiesAttended;
@@ -50,6 +56,11 @@ export default function CollaboratorsTab() {
       percentage: utilizationPercentage,
     };
   });
+
+  // Handle chart click to select date
+  const handleChartClick = (data: any) => {
+    setSelectedDate(data.date);
+  };
 
   return (
     <div className="space-y-6">
@@ -90,7 +101,10 @@ export default function CollaboratorsTab() {
           <div className="relative">
             <select 
               value={selectedCollaborator || ""}
-              onChange={(e) => setSelectedCollaborator(e.target.value || null)}
+              onChange={(e) => {
+                setSelectedCollaborator(e.target.value || null);
+                setSelectedDate(null);
+              }}
               className="w-full px-4 py-3 border border-slate-300 rounded-lg bg-white text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none cursor-pointer"
             >
               <option value="">Selecione um colaborador para análise detalhada...</option>
@@ -136,71 +150,112 @@ export default function CollaboratorsTab() {
           <Card className="bg-white border-slate-200 shadow-sm">
             <CardHeader>
               <CardTitle className="text-lg font-semibold text-slate-900">Padrão Temporal de Uso - {selectedCollab.name}</CardTitle>
-              <p className="text-sm text-slate-600 mt-2">Evolução diária de conciliações durante o período</p>
+              <p className="text-sm text-slate-600 mt-2">Clique em um ponto do gráfico para ver as empresas conciliadas naquele dia</p>
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={350}>
-                <LineChart data={selectedCollabTemporal.dailyUsage}>
+                <LineChart data={selectedCollabTemporal.dailyUsage} onClick={(state) => {
+                  if (state && state.activeTooltipIndex !== undefined) {
+                    const data = selectedCollabTemporal.dailyUsage[state.activeTooltipIndex];
+                    if (data) {
+                      handleChartClick(data);
+                    }
+                  }
+                }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                   <XAxis dataKey="date" tick={{ fontSize: 12 }} />
                   <YAxis />
                   <Tooltip 
-                    contentStyle={{ backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: '8px' }}
+                    contentStyle={{ backgroundColor: '#fff', border: '1px solid #3b82f6', borderRadius: '8px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}
                     formatter={(value) => [`${value} conciliações`, 'Operações']}
-                    labelFormatter={(label) => `Data: ${label}`}
+                    labelFormatter={(label) => `📅 ${label}`}
+                    cursor={{ strokeDasharray: '3 3', stroke: '#3b82f6' }}
                   />
                   <Line 
                     type="monotone" 
                     dataKey="reconciliations" 
                     stroke="#3b82f6" 
                     strokeWidth={3}
-                    dot={{ fill: '#3b82f6', r: 5 }}
-                    activeDot={{ r: 7 }}
+                    dot={{ fill: '#3b82f6', r: 6 }}
+                    activeDot={{ r: 8, fill: '#1e40af' }}
                     name="Conciliações"
+                    isAnimationActive={true}
                   />
                 </LineChart>
               </ResponsiveContainer>
-              <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+              <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
                 <p className="text-sm text-blue-900">
-                  <strong>Insight:</strong> Este colaborador utiliza a ferramenta em {selectedCollabTemporal.totalDaysActive} dias diferentes, 
-                  com média de {(selectedCollab.totalReconciliations / selectedCollabTemporal.totalDaysActive).toFixed(1)} conciliações por dia. 
-                  Período de atividade: {selectedCollabTemporal.firstUseDate} a {selectedCollabTemporal.lastUseDate}.
+                  <strong>💡 Dica:</strong> Passe o mouse sobre os pontos para ver detalhes. Clique em um ponto para visualizar as empresas conciliadas naquele dia.
                 </p>
               </div>
             </CardContent>
           </Card>
 
-          {/* Daily Details Table */}
-          <Card className="bg-white border-slate-200 shadow-sm">
-            <CardHeader>
-              <CardTitle className="text-lg font-semibold text-slate-900">Detalhamento Diário - Empresas Conciliadas</CardTitle>
-              <p className="text-sm text-slate-600 mt-2">Empresas processadas em cada dia</p>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {selectedCollabTemporal.dailyUsage.map((day, idx) => (
-                  <div key={idx} className="border border-slate-200 rounded-lg p-4 hover:bg-slate-50 transition-colors">
-                    <div className="flex items-center justify-between mb-3">
-                      <div>
-                        <p className="font-semibold text-slate-900">{day.date}</p>
-                        <p className="text-sm text-slate-600">{day.reconciliations} conciliação(ões)</p>
-                      </div>
-                      <div className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
-                        {day.companies.length} empresa(s)
-                      </div>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {day.companies.map((company, i) => (
-                        <span key={i} className="bg-slate-100 text-slate-700 px-2 py-1 rounded text-xs">
-                          {company.length > 35 ? company.substring(0, 32) + '...' : company}
-                        </span>
-                      ))}
-                    </div>
+          {/* Selected Date Details - Interactive Panel */}
+          {selectedDateData && (
+            <Card className="bg-gradient-to-br from-blue-50 to-slate-50 border-2 border-blue-300 shadow-lg">
+              <CardHeader className="bg-blue-600 text-white rounded-t-lg">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-5 h-5" />
+                    <CardTitle className="text-lg font-semibold">{selectedDateData.date}</CardTitle>
                   </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+                  <button
+                    onClick={() => setSelectedDate(null)}
+                    className="text-white hover:bg-blue-700 px-3 py-1 rounded text-sm font-medium transition-colors"
+                  >
+                    ✕ Fechar
+                  </button>
+                </div>
+              </CardHeader>
+              <CardContent className="pt-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                  <div className="bg-white rounded-lg p-4 border border-blue-200">
+                    <p className="text-sm text-slate-600 font-medium">Conciliações</p>
+                    <p className="text-3xl font-bold text-blue-600 mt-1">{selectedDateData.reconciliations}</p>
+                  </div>
+                  <div className="bg-white rounded-lg p-4 border border-green-200">
+                    <p className="text-sm text-slate-600 font-medium">Empresas Processadas</p>
+                    <p className="text-3xl font-bold text-green-600 mt-1">{selectedDateData.companies.length}</p>
+                  </div>
+                  <div className="bg-white rounded-lg p-4 border border-purple-200">
+                    <p className="text-sm text-slate-600 font-medium">Média por Empresa</p>
+                    <p className="text-3xl font-bold text-purple-600 mt-1">
+                      {(selectedDateData.reconciliations / selectedDateData.companies.length).toFixed(1)}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <p className="text-sm font-semibold text-slate-900 uppercase flex items-center gap-2">
+                    <Building2 className="w-4 h-4" />
+                    Empresas Conciliadas em {selectedDateData.date}
+                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {selectedDateData.companies.map((company, i) => (
+                      <div 
+                        key={i} 
+                        className="bg-white border-l-4 border-blue-500 rounded p-3 hover:shadow-md transition-shadow cursor-pointer hover:bg-blue-50"
+                      >
+                        <p className="text-sm font-medium text-slate-900 line-clamp-2">{company}</p>
+                        <p className="text-xs text-slate-500 mt-1">✓ Conciliada</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
+          {!selectedDateData && (
+            <Card className="bg-slate-50 border border-dashed border-slate-300">
+              <CardContent className="pt-6 text-center">
+                <Calendar className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+                <p className="text-slate-600 font-medium">Selecione uma data no gráfico acima</p>
+                <p className="text-sm text-slate-500 mt-1">Clique em um ponto da linha para visualizar as empresas conciliadas naquele dia</p>
+              </CardContent>
+            </Card>
+          )}
         </>
       )}
 
