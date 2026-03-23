@@ -3,15 +3,15 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { KPICard } from "@/components/KPICard";
 import { 
   BarChart, Bar, LineChart, Line,
-  XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer
+  XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer
 } from "recharts";
 import { collaboratorsData, calculateMetrics } from "@/lib/mockData";
 import temporalDataJson from "@/lib/temporalData.json";
-import { Users, Clock, Briefcase, TrendingUp, ChevronDown, Calendar, Building2 } from "lucide-react";
+import { Users, Clock, TrendingUp, ChevronLeft, ChevronRight, Calendar, Building2 } from "lucide-react";
 
 export default function CollaboratorsTab() {
   const metrics = calculateMetrics();
-  const [selectedCollaborator, setSelectedCollaborator] = useState<string | null>(null);
+  const [currentCollabIndex, setCurrentCollabIndex] = useState(0);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   
   // Prepare data for charts
@@ -28,18 +28,13 @@ export default function CollaboratorsTab() {
     hours: c.usageHours,
   }));
 
-  // Get selected collaborator data
-  const selectedCollab = selectedCollaborator 
-    ? collaboratorsData.find(c => c.name === selectedCollaborator)
-    : null;
-
-  const selectedCollabTemporal = selectedCollaborator 
-    ? temporalDataJson.collaboratorTemporal[selectedCollaborator as keyof typeof temporalDataJson.collaboratorTemporal]
-    : null;
+  // Get current collaborator
+  const currentCollab = collaboratorsSorted[currentCollabIndex];
+  const currentCollabTemporal = temporalDataJson.collaboratorTemporal[currentCollab.name as keyof typeof temporalDataJson.collaboratorTemporal];
 
   // Get selected date data
-  const selectedDateData = selectedCollabTemporal && selectedDate
-    ? selectedCollabTemporal.dailyUsage.find(d => d.date === selectedDate)
+  const selectedDateData = currentCollabTemporal && selectedDate
+    ? currentCollabTemporal.dailyUsage.find(d => d.date === selectedDate)
     : null;
 
   // Calculate utilization ranking
@@ -56,6 +51,22 @@ export default function CollaboratorsTab() {
       percentage: utilizationPercentage,
     };
   });
+
+  // Navigation functions
+  const goToPrevious = () => {
+    setCurrentCollabIndex((prev) => (prev === 0 ? collaboratorsSorted.length - 1 : prev - 1));
+    setSelectedDate(null);
+  };
+
+  const goToNext = () => {
+    setCurrentCollabIndex((prev) => (prev === collaboratorsSorted.length - 1 ? 0 : prev + 1));
+    setSelectedDate(null);
+  };
+
+  const goToCollaborator = (index: number) => {
+    setCurrentCollabIndex(index);
+    setSelectedDate(null);
+  };
 
   // Handle chart click to select date
   const handleChartClick = (data: any) => {
@@ -92,71 +103,92 @@ export default function CollaboratorsTab() {
         />
       </div>
 
-      {/* Collaborator Selector */}
+      {/* Collaborator Navigation Tabs */}
       <Card className="bg-white border-slate-200 shadow-sm">
-        <CardHeader>
-          <CardTitle className="text-lg font-semibold text-slate-900">Análise Individual por Colaborador</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="relative">
-            <select 
-              value={selectedCollaborator || ""}
-              onChange={(e) => {
-                setSelectedCollaborator(e.target.value || null);
-                setSelectedDate(null);
-              }}
-              className="w-full px-4 py-3 border border-slate-300 rounded-lg bg-white text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none cursor-pointer"
+        <CardContent className="pt-6">
+          <div className="flex items-center justify-between gap-4">
+            <button
+              onClick={goToPrevious}
+              className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+              aria-label="Colaborador anterior"
             >
-              <option value="">Selecione um colaborador para análise detalhada...</option>
-              {collaboratorsSorted.map(c => (
-                <option key={c.id} value={c.name}>
-                  {c.name} ({c.totalReconciliations} conciliações)
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="absolute right-4 top-3.5 w-5 h-5 text-slate-400 pointer-events-none" />
+              <ChevronLeft className="w-6 h-6 text-slate-600" />
+            </button>
+
+            {/* Tabs */}
+            <div className="flex-1 overflow-x-auto">
+              <div className="flex gap-2 pb-2">
+                {collaboratorsSorted.map((collab, idx) => (
+                  <button
+                    key={collab.id}
+                    onClick={() => goToCollaborator(idx)}
+                    className={`px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-all ${
+                      idx === currentCollabIndex
+                        ? 'bg-blue-600 text-white shadow-lg'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }`}
+                  >
+                    {collab.name.split(' ')[0]}
+                    <span className="text-xs ml-1">({collab.totalReconciliations})</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <button
+              onClick={goToNext}
+              className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+              aria-label="Próximo colaborador"
+            >
+              <ChevronRight className="w-6 h-6 text-slate-600" />
+            </button>
+          </div>
+
+          {/* Indicator */}
+          <div className="mt-4 text-center text-sm text-slate-600">
+            {currentCollabIndex + 1} de {collaboratorsSorted.length}
           </div>
         </CardContent>
       </Card>
 
-      {/* Individual Collaborator Analysis */}
-      {selectedCollab && selectedCollabTemporal && (
+      {/* Current Collaborator Analysis */}
+      {currentCollab && currentCollabTemporal && (
         <>
           {/* Individual KPIs */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <KPICard
               title="Total de Conciliações"
-              value={selectedCollab.totalReconciliations}
-              subtitle={`${((selectedCollab.totalReconciliations / metrics.totalReconciliations) * 100).toFixed(1)}% do total`}
+              value={currentCollab.totalReconciliations}
+              subtitle={`${((currentCollab.totalReconciliations / metrics.totalReconciliations) * 100).toFixed(1)}% do total`}
             />
             <KPICard
               title="Empresas Atendidas"
-              value={selectedCollab.companiesAttended}
+              value={currentCollab.companiesAttended}
               subtitle={`de ${metrics.usedCompanies} utilizadas`}
             />
             <KPICard
               title="Dias Ativos"
-              value={selectedCollabTemporal.totalDaysActive}
-              subtitle={`de ${selectedCollabTemporal.firstUseDate} a ${selectedCollabTemporal.lastUseDate}`}
+              value={currentCollabTemporal.totalDaysActive}
+              subtitle={`${currentCollabTemporal.firstUseDate} a ${currentCollabTemporal.lastUseDate}`}
             />
             <KPICard
               title="Bancos Utilizados"
-              value={selectedCollab.banks.length}
-              subtitle={selectedCollab.banks.slice(0, 2).join(", ")}
+              value={currentCollab.banks.length}
+              subtitle={currentCollab.banks.slice(0, 2).join(", ")}
             />
           </div>
 
           {/* Temporal Usage Pattern - Chart */}
           <Card className="bg-white border-slate-200 shadow-sm">
             <CardHeader>
-              <CardTitle className="text-lg font-semibold text-slate-900">Padrão Temporal de Uso - {selectedCollab.name}</CardTitle>
-              <p className="text-sm text-slate-600 mt-2">Clique em um ponto do gráfico para ver as empresas conciliadas naquele dia</p>
+              <CardTitle className="text-lg font-semibold text-slate-900">Padrão Temporal - {currentCollab.name}</CardTitle>
+              <p className="text-sm text-slate-600 mt-2">Clique em um ponto para ver as empresas conciliadas naquele dia</p>
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={350}>
-                <LineChart data={selectedCollabTemporal.dailyUsage} onClick={(state) => {
+                <LineChart data={currentCollabTemporal.dailyUsage} onClick={(state) => {
                   if (state && state.activeTooltipIndex !== undefined) {
-                    const data = selectedCollabTemporal.dailyUsage[state.activeTooltipIndex];
+                    const data = currentCollabTemporal.dailyUsage[state.activeTooltipIndex];
                     if (data) {
                       handleChartClick(data);
                     }
@@ -183,11 +215,6 @@ export default function CollaboratorsTab() {
                   />
                 </LineChart>
               </ResponsiveContainer>
-              <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                <p className="text-sm text-blue-900">
-                  <strong>💡 Dica:</strong> Passe o mouse sobre os pontos para ver detalhes. Clique em um ponto para visualizar as empresas conciliadas naquele dia.
-                </p>
-              </div>
             </CardContent>
           </Card>
 
@@ -247,15 +274,45 @@ export default function CollaboratorsTab() {
             </Card>
           )}
 
-          {!selectedDateData && (
-            <Card className="bg-slate-50 border border-dashed border-slate-300">
-              <CardContent className="pt-6 text-center">
-                <Calendar className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                <p className="text-slate-600 font-medium">Selecione uma data no gráfico acima</p>
-                <p className="text-sm text-slate-500 mt-1">Clique em um ponto da linha para visualizar as empresas conciliadas naquele dia</p>
-              </CardContent>
-            </Card>
-          )}
+          {/* Daily Usage Summary */}
+          <Card className="bg-white border-slate-200 shadow-sm">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold text-slate-900">Resumo de Uso Diário</CardTitle>
+              <p className="text-sm text-slate-600 mt-2">Detalhamento de cada dia de atividade</p>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {currentCollabTemporal.dailyUsage.map((day, idx) => (
+                  <div 
+                    key={idx} 
+                    onClick={() => setSelectedDate(day.date)}
+                    className={`border rounded-lg p-4 cursor-pointer transition-all ${
+                      selectedDate === day.date
+                        ? 'bg-blue-50 border-blue-300 border-2'
+                        : 'bg-white border-slate-200 hover:bg-slate-50'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between mb-3">
+                      <div>
+                        <p className="font-semibold text-slate-900">{day.date}</p>
+                        <p className="text-sm text-slate-600">{day.reconciliations} conciliação(ões)</p>
+                      </div>
+                      <div className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
+                        {day.companies.length} empresa(s)
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {day.companies.map((company, i) => (
+                        <span key={i} className="bg-slate-100 text-slate-700 px-2 py-1 rounded text-xs line-clamp-1">
+                          {company.length > 30 ? company.substring(0, 27) + '...' : company}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
         </>
       )}
 
@@ -336,12 +393,6 @@ export default function CollaboratorsTab() {
                 ))}
               </tbody>
             </table>
-          </div>
-          <div className="mt-4 p-4 bg-slate-50 rounded-lg border border-slate-200">
-            <p className="text-xs text-slate-600">
-              <strong>Nota:</strong> A taxa de utilização compara o volume de conciliações realizadas com o potencial de empresas atendidas. 
-              Uma taxa alta indica boa produtividade e aproveitamento da carteira.
-            </p>
           </div>
         </CardContent>
       </Card>
